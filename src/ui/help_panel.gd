@@ -3,6 +3,8 @@ extends MenuPanel
 ## In-game help, one page at a time.
 
 const ICON_WIDTH := 48
+## Text is larger on a phone, and its screen is wider.
+const PHONE_WIDTH := 620
 const HEADING_COLOR := Color(1, 0.82, 0.25)
 ## Sizes for artwork that is a small repeating tile.
 const TILED: Dictionary[StringName, Vector2] = {
@@ -33,10 +35,15 @@ func _ready() -> void:
 	_previous.pressed.connect(_turn.bind(-1))
 	_next.pressed.connect(_turn.bind(1))
 	_back.pressed.connect(close)
+	if Device.is_phone:
+		var panel: Control = $Panel
+		panel.custom_minimum_size.x = PHONE_WIDTH
+		for button: Button in [_previous, _next]:
+			button.custom_minimum_size.x = 56
 
 
 func _opened() -> void:
-	_pages = HelpPage.all(_keys_text(&"hammer", " OR "))
+	_pages = HelpPage.all(_keys_text(&"hammer", " OR "), Device.is_phone)
 	_shown = 0
 	_turn(0)
 	_next.grab_focus()

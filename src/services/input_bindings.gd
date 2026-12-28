@@ -43,7 +43,8 @@ func commit() -> void:
 func key_label(key: Key) -> String:
 	if key == KEY_NONE:
 		return "-"
-	if DisplayServer.get_name() == "headless":
+	# Neither of these has a keyboard layout to ask about.
+	if DisplayServer.get_name() == "headless" or OS.has_feature("mobile"):
 		return OS.get_keycode_string(key)
 	var local := DisplayServer.keyboard_get_label_from_physical(key)
 	return OS.get_keycode_string(local if local != KEY_NONE else key)

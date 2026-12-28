@@ -36,6 +36,8 @@ func _ready() -> void:
 	var back: Button = %Back
 	back.pressed.connect(close)
 	closed.connect(_on_closed)
+	if Device.is_phone:
+		_adapt_to_phone(reset)
 
 
 ## Captures the next key press while a binding is being changed.
@@ -58,7 +60,18 @@ func _opened() -> void:
 	_sfx.set_value_no_signal(Settings.sfx_volume)
 	_hint.text = HINT
 	_refresh_keys()
-	_fullscreen.grab_focus()
+	if Device.is_phone:
+		_music.grab_focus()
+	else:
+		_fullscreen.grab_focus()
+
+
+## A phone has no keys to change, and sliders need to be easier to grab.
+func _adapt_to_phone(reset: Button) -> void:
+	for control: Control in [_fullscreen, _keys, _hint, reset]:
+		control.hide()
+	for slider: HSlider in [_music, _sfx]:
+		slider.custom_minimum_size.y = 32
 
 
 func _build_key_grid() -> void:

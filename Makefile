@@ -8,8 +8,8 @@ SOURCES := src test
 BINARY := build/linux/rung-ho.x86_64
 
 .DEFAULT_GOAL := help
-.PHONY: help setup run edit assets import format lint test test-unit test-integration test-levels check \
-	export-linux export-windows package clean
+.PHONY: help setup run run-phone edit assets import format lint test test-unit test-integration test-levels check \
+	export-linux export-windows export-android package clean
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -19,6 +19,9 @@ setup: ## Download the pinned toolchain into .tools/
 
 run: import ## Run the game from source
 	$(GODOT) --path .
+
+run-phone: import ## Preview the phone version, with the mouse as a finger
+	$(GODOT) --path . --windowed --resolution 1600x720 -- --phone
 
 edit: ## Open the project in the Godot editor
 	$(GODOT) --path . --editor
@@ -58,6 +61,10 @@ export-linux: import ## Build the Linux release binary
 export-windows: import ## Build the Windows release binary
 	mkdir -p build/windows
 	$(GODOT) --headless --path . --export-release "Windows" build/windows/rung-ho.exe
+
+export-android: import ## Build an Android test .apk (needs `tools/setup.sh android`)
+	mkdir -p build/android
+	$(GODOT) --headless --path . --export-debug "Android" build/android/rung-ho-debug.apk
 
 # The exports share a cache, so they run one after the other even under `make -j`.
 package: ## Build the .deb, .rpm and Windows .zip into build/packages/

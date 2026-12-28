@@ -19,6 +19,33 @@ func test_every_scene_instantiates() -> void:
 		node.free()
 
 
+## Exported games ignore a control's anchors unless its scene also says it uses them. Running
+## from source hides the mistake, which leaves the control in the top left corner.
+func test_anchored_controls_set_their_layout_mode() -> void:
+	for path in _files("res://src", "tscn"):
+		var scene: PackedScene = load(path)
+		var state := scene.get_state()
+		var root := scene.instantiate()
+		for index in state.get_node_count():
+			var control := root.get_node(state.get_node_path(index)) as Control
+			if control == null or control == root:
+				continue
+			var parent := control.get_parent()
+			if not parent is Control or parent is Container or not _is_anchored(control):
+				continue
+			var names := PackedStringArray()
+			for property in state.get_node_property_count(index):
+				names.append(state.get_node_property_name(index, property))
+			assert_has(names, "layout_mode", "%s: %s" % [path, control.name])
+		root.free()
+
+
+func _is_anchored(control: Control) -> bool:
+	return (
+		control.anchor_left + control.anchor_top + control.anchor_right + control.anchor_bottom > 0
+	)
+
+
 func test_built_in_levels_are_valid() -> void:
 	var library := LevelLibrary.new()
 	var paths := library.built_in_paths()

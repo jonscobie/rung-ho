@@ -35,7 +35,16 @@ func _ready() -> void:
 	_connect_button(_options_button, _options.open)
 	_connect_button(_help_button, _help.open)
 	_connect_button(_quit, get_tree().quit)
+	# Making and importing levels needs a computer.
+	_custom.visible = not Device.is_phone
+	_editor.visible = not Device.is_phone
 	_play.grab_focus()
+
+
+## The back gesture leaves the game, as it does in other phone apps.
+func _unhandled_input(event: InputEvent) -> void:
+	if Device.is_phone and event.is_action_pressed(&"ui_cancel"):
+		get_tree().quit()
 
 
 func _connect_button(button: Button, action: Callable) -> void:

@@ -14,12 +14,22 @@ func _init(p_title: String) -> void:
 	title = p_title
 
 
-## Every page in reading order. Hammer keys are the player's own, as text.
-static func all(hammer_keys: String) -> Array[HelpPage]:
+## Every page in reading order. On a computer, takes the player's own hammer keys as text.
+static func all(hammer_keys: String, is_phone := false) -> Array[HelpPage]:
 	var jump := ScoreKeeper.JUMP_POINTS
 	var controls := HelpPage.new("CONTROLS")
-	controls.lists_controls = true
-	return [
+	if is_phone:
+		hammer_keys = "ITS BUTTON"
+		(
+			controls
+			. _row(&"player_walk", "LEFT THUMB: SLIDE ON THE PAD TO WALK AND CLIMB.")
+			. _row(&"player_jump", "RIGHT THUMB: THE ARROW JUMPS.")
+			. _row(&"hammer", "THIS BUTTON LIGHTS UP WHEN YOU CARRY A HAMMER.")
+			. _row(&"player_idle", "GO BACK TO PAUSE. GAMEPADS WORK TOO.")
+		)
+	else:
+		controls.lists_controls = true
+	var pages: Array[HelpPage] = [
 		(
 			HelpPage
 			. new("HOW TO PLAY")
@@ -54,14 +64,22 @@ static func all(hammer_keys: String) -> Array[HelpPage]:
 			. _row(&"goal", "REACH ADA: THE BONUS LEFT ON THE CLOCK.")
 			. _row(&"heart", "EXTRA LIFE: EVERY %d POINTS." % ScoreKeeper.EXTRA_LIFE_EVERY)
 		),
-		(
-			HelpPage
-			. new("YOUR OWN LEVELS")
-			. _row(&"icon_ladder", "LEVEL EDITOR: DRAW A LEVEL, OR OPEN A COPY OF A BUILT-IN ONE.")
-			. _row(&"icon_select", "CUSTOM LEVELS: PLAY YOUR LEVELS FOR PRACTICE, WITHOUT SCORES.")
-			. _row(&"girder", "GROUP: PUT LEVELS IN YOUR OWN ORDER, WITH THEIR OWN TOP TEN.")
-		),
 	]
+	if not is_phone:
+		pages.append(
+			(
+				HelpPage
+				. new("YOUR OWN LEVELS")
+				. _row(
+					&"icon_ladder", "LEVEL EDITOR: DRAW A LEVEL, OR OPEN A COPY OF A BUILT-IN ONE."
+				)
+				. _row(
+					&"icon_select", "CUSTOM LEVELS: PLAY YOUR LEVELS FOR PRACTICE, WITHOUT SCORES."
+				)
+				. _row(&"girder", "GROUP: PUT LEVELS IN YOUR OWN ORDER, WITH THEIR OWN TOP TEN.")
+			)
+		)
+	return pages
 
 
 func _row(icon: StringName, text: String) -> HelpPage:

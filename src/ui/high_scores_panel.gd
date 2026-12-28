@@ -17,6 +17,9 @@ func _ready() -> void:
 	_previous.pressed.connect(_show_group.bind(-1))
 	_next.pressed.connect(_show_group.bind(1))
 	_back.pressed.connect(close)
+	if Device.is_phone:
+		for button: Button in [_previous, _next]:
+			button.custom_minimum_size.x = 48
 
 
 func _opened() -> void:

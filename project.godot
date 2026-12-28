@@ -7,17 +7,19 @@ config_version=5
 
 config/name="Rung Ho!"
 config/description="A barrel-dodging arcade platformer with a built-in level editor."
-config/version="0.2.1"
+config/version="0.3.0"
 run/main_scene="res://src/ui/title_screen.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="rung-ho"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+config/quit_on_go_back=false
 config/icon="res://assets/generated/icon.png"
 boot_splash/bg_color=Color(0.043, 0.047, 0.09, 1)
 boot_splash/show_image=false
 
 [autoload]
 
+Device="*res://src/services/device.gd"
 Assets="*res://src/services/assets.gd"
 Settings="*res://src/services/settings.gd"
 Pointer="*res://src/services/pointer.gd"
@@ -46,6 +48,7 @@ window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
+window/handheld/orientation=4
 
 [gui]
 
@@ -61,6 +64,7 @@ theme/custom="res://assets/ui_theme.tres"
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+textures/vram_compression/import_etc2_astc=true
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.043, 0.047, 0.09, 1)

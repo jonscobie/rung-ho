@@ -47,6 +47,22 @@ assets by name through `AssetCatalog`. To use other artwork, make another catalo
 with the same names and point `src/services/assets.gd` at it. Record the source and licence
 in `THIRD_PARTY.md`.
 
+## Android
+
+This is experimental, and only makes test builds that are not signed for release.
+
+```sh
+tools/setup.sh android templates   # accepts Google's Android SDK licence for you
+make export-android                # writes build/android/rung-ho-debug.apk
+```
+
+To install it, turn on USB debugging on the phone, connect it, and run
+`.tools/android-sdk/platform-tools/adb install -r build/android/rung-ho-debug.apk`.
+
+`make run-phone` previews the phone version on a computer, using the mouse as a finger.
+Phones get larger menus, on-screen controls and no level editor. `src/services/device.gd`
+decides which version is running.
+
 ## Making a release
 
 1. Set `config/version` in `project.godot`, then commit and push.

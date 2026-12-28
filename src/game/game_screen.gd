@@ -18,12 +18,14 @@ var _group_id := LevelGroup.DEFAULT_ID
 var _on_exit := Callable()
 var _bonus: BonusTimer
 
-@onready var _world_layer: Node2D = $WorldLayer
+@onready var _world_canvas: CanvasLayer = $WorldCanvas
+@onready var _world_layer: Node2D = $WorldCanvas/WorldLayer
 @onready var _hud: Hud = %Hud
 @onready var _message: Label = %Message
 @onready var _timer: Timer = $PhaseTimer
 @onready var _pause_menu: PauseMenu = %PauseMenu
 @onready var _initials: InitialsEntry = %InitialsEntry
+@onready var _touch: TouchControls = %TouchControls
 
 
 ## Plays a group's levels in order, looping with rising difficulty.
@@ -48,6 +50,9 @@ func _ready() -> void:
 	_pause_menu.quit_requested.connect(_exit)
 	_initials.submitted.connect(_on_initials_submitted)
 	_initials.closed.connect(_exit)
+	_touch.pause_requested.connect(_pause_menu.open)
+	get_viewport().size_changed.connect(_center_world)
+	_center_world()
 	_hud.show_lives(session.lives)
 	_on_score_changed(0)
 	_start_level()
@@ -68,6 +73,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		_pause_menu.open()
 
 
+## Pauses when the player switches to another app on a phone.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED and phase in [Phase.READY, Phase.PLAYING]:
+		if not _pause_menu.visible:
+			_pause_menu.open()
+
+
+func _center_world() -> void:
+	_world_canvas.offset = Surround.level_origin(get_viewport().get_visible_rect().size)
+
+
 func _start_level() -> void:
 	if world != null:
 		_world_layer.remove_child(world)
@@ -85,6 +101,7 @@ func _start_level() -> void:
 	_world_layer.add_child(world)
 	world.player.hammer.changed.connect(_on_hammer_changed)
 	_bonus.expired.connect(world.expire)
+	_touch.show_hammer(HammerState.Phase.NONE)
 	_hud.show_bonus(_bonus.value)
 	_hud.show_level("LEVEL %d" % session.level_number() if _is_campaign else "CUSTOM")
 	_enter(Phase.READY, READY_SECONDS, "%s\n\nGET READY" % level.title)
@@ -134,6 +151,7 @@ func _on_player_died() -> void:
 		session.lose_life()
 	if session.is_over():
 		Sfx.play(&"game_over")
+		_touch.is_active = false
 		_enter(Phase.OVER, OVER_SECONDS, "GAME OVER")
 	else:
 		_start_level()
@@ -157,6 +175,7 @@ func _on_score_changed(score: int) -> void:
 
 
 func _on_hammer_changed(hammer_phase: HammerState.Phase) -> void:
+	_touch.show_hammer(hammer_phase)
 	match hammer_phase:
 		HammerState.Phase.ACTIVE:
 			Sfx.play_music(&"music_hammer")

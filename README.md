@@ -12,7 +12,8 @@ the inventor who built him and the only one who can switch him off.
 - Rebindable keys, gamepad support and full screen
 - Plays entirely offline
 
-Linux is the main platform. There is also a Windows build, which is new and lightly tested.
+Linux is the main platform. There is also a Windows build, which is new and lightly tested,
+and an experimental Android version that you can build yourself.
 
 ## Install
 
@@ -63,6 +64,9 @@ Run `make` to list every target.
 | Full screen | F11 or Alt+Enter | |
 
 Change the movement, jump and hammer keys under **Options**.
+
+On a touch screen, controls appear when you touch it: a pad for the left thumb, and jump,
+hammer and pause for the right. They go away when you use a key or gamepad.
 
 ## How to play
 

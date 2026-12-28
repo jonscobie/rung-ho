@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Installs the pinned toolchain into .tools/. Nothing is installed system-wide.
 # Safe to re-run: completed steps are skipped.
-# Usage: tools/setup.sh [godot|templates|python|nfpm]...   (default: all)
+# Usage: tools/setup.sh [godot|templates|python|nfpm|android]...
+# The default is everything except android. Installing android accepts Google's licence:
+# https://developer.android.com/studio/terms
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -51,12 +53,13 @@ install_godot() {
 }
 
 install_templates() {
-	[[ -f "$templates/linux_release.x86_64" && -f "$templates/windows_release_x86_64.exe" ]] || {
+	[[ -f "$templates/linux_release.x86_64" && -f "$templates/windows_release_x86_64.exe" &&
+		-f "$templates/android_debug.apk" ]] || {
 		local archive="Godot_v${release}_export_templates.tpz"
 		fetch_verified "$archive"
 		mkdir -p "$templates"
 		unzip -ojq "$cache/$archive" 'templates/linux_*.x86_64' \
-			'templates/windows_*_x86_64.exe' 'templates/version.txt' -d "$templates"
+			'templates/windows_*_x86_64.exe' 'templates/android_*.apk' 'templates/version.txt' -d "$templates"
 		rm -f "$cache/$archive" # over 1 GB and no longer needed
 	}
 	echo "templates: ready"
@@ -81,13 +84,56 @@ install_nfpm() {
 	echo "nfpm: ready"
 }
 
+fetch_pinned() { # fetch_pinned <url> <sha256> <file name>
+	curl --fail --location --silent --show-error --retry 3 --output "$cache/$3" "$1"
+	echo "$2  $cache/$3" | sha256sum --check --strict --quiet
+}
+
+unpack_android() { # unpack_android <archive> <folder in the archive> <target>
+	rm -rf "$cache/unpack-$1" "$3"
+	mkdir -p "$cache/unpack-$1" "$(dirname "$3")"
+	unzip -q "$cache/$1" -d "$cache/unpack-$1"
+	mv "$cache/unpack-$1/$2" "$3"
+	rmdir "$cache/unpack-$1"
+	rm "$cache/$1"
+}
+
+write_android_paths() { # write_android_paths <sdk>: Godot only reads these from its own settings
+	local settings="$tools/editor_data/editor_settings-${GODOT_VERSION%.*}.tres"
+	mkdir -p "$tools/editor_data"
+	[[ -f "$settings" ]] || printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\n' >"$settings"
+	sed -i '/^export\/android\/\(java\|android\)_sdk_path = /d' "$settings"
+	sed -i "/^\[resource\]/a export/android/java_sdk_path = \"$tools/jdk\"\nexport/android/android_sdk_path = \"$1\"" \
+		"$settings"
+}
+
+install_android() {
+	local google="https://dl.google.com/android/repository" sdk="$tools/android-sdk"
+	[[ -x "$tools/jdk/bin/java" ]] || {
+		fetch_pinned "$JDK_URL" "$JDK_SHA256" jdk.tar.gz
+		mkdir -p "$tools/jdk"
+		tar --extract --gzip --file "$cache/jdk.tar.gz" --directory "$tools/jdk" --strip-components=1
+		rm "$cache/jdk.tar.gz"
+	}
+	[[ -x "$sdk/platform-tools/adb" ]] || {
+		fetch_pinned "$google/$PLATFORM_TOOLS_ZIP" "$PLATFORM_TOOLS_SHA256" platform-tools.zip
+		unpack_android platform-tools.zip platform-tools "$sdk/platform-tools"
+	}
+	[[ -f "$sdk/build-tools/$BUILD_TOOLS_VERSION/apksigner" ]] || {
+		fetch_pinned "$google/$BUILD_TOOLS_ZIP" "$BUILD_TOOLS_SHA256" build-tools.zip
+		unpack_android build-tools.zip "$BUILD_TOOLS_FOLDER" "$sdk/build-tools/$BUILD_TOOLS_VERSION"
+	}
+	write_android_paths "$sdk"
+	echo "android: ready"
+}
+
 steps=("$@")
 [[ ${#steps[@]} -gt 0 ]] || steps=(godot templates python nfpm)
 fetch_sums
 pids=()
 for step in "${steps[@]}"; do
 	case "$step" in
-		godot | templates | python | nfpm) "install_$step" & pids+=($!) ;;
+		godot | templates | python | nfpm | android) "install_$step" & pids+=($!) ;;
 		*) echo "Unknown step: $step" >&2; exit 2 ;;
 	esac
 done

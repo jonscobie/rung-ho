@@ -36,7 +36,8 @@ func _input(event: InputEvent) -> void:
 
 func set_fullscreen(value: bool) -> void:
 	fullscreen = value
-	if is_inside_tree():
+	# Phones are always full screen.
+	if is_inside_tree() and not Device.is_phone:
 		get_window().mode = Window.MODE_FULLSCREEN if value else Window.MODE_WINDOWED
 	fullscreen_changed.emit(value)
 

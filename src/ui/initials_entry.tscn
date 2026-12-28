@@ -28,6 +28,32 @@ unique_name_in_owner = true
 horizontal_alignment = 1
 theme_override_font_sizes/font_size = 16
 
+[node name="Letters" type="GridContainer" parent="Panel/Rows"]
+unique_name_in_owner = true
+columns = 9
+
+[node name="Actions" type="HBoxContainer" parent="Panel/Rows"]
+unique_name_in_owner = true
+
+[node name="Delete" type="Button" parent="Panel/Rows/Actions"]
+unique_name_in_owner = true
+focus_mode = 0
+size_flags_horizontal = 3
+text = "DEL"
+
+[node name="Skip" type="Button" parent="Panel/Rows/Actions"]
+unique_name_in_owner = true
+focus_mode = 0
+size_flags_horizontal = 3
+text = "SKIP"
+
+[node name="Save" type="Button" parent="Panel/Rows/Actions"]
+unique_name_in_owner = true
+focus_mode = 0
+size_flags_horizontal = 3
+text = "SAVE"
+
 [node name="Hint" type="Label" parent="Panel/Rows"]
+unique_name_in_owner = true
 text = "TYPE YOUR INITIALS\nENTER: SAVE   ESC: SKIP"
 horizontal_alignment = 1

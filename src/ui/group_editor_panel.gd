@@ -4,6 +4,9 @@ extends MenuPanel
 
 signal saved(group: LevelGroup)
 
+## Leaves room for the larger buttons.
+const PHONE_LIST_HEIGHT := 118
+
 var _group: LevelGroup
 var _references := PackedStringArray()
 
@@ -16,6 +19,9 @@ var _references := PackedStringArray()
 func _ready() -> void:
 	super()
 	_title.max_length = LevelSerializer.MAX_NAME_LENGTH
+	if Device.is_phone:
+		for list: ItemList in [_available, _chosen]:
+			list.custom_minimum_size.y = PHONE_LIST_HEIGHT
 	_available.item_activated.connect(_add.unbind(1))
 	_chosen.item_activated.connect(_remove.unbind(1))
 	_connect_button("%Add", _add)
@@ -33,7 +39,9 @@ func edit(group: LevelGroup) -> void:
 
 func _opened() -> void:
 	_title.text = _group.title
-	_message.text = "DOUBLE-CLICK A LEVEL TO ADD OR REMOVE IT"
+	_message.text = (
+		"%s A LEVEL TO ADD OR REMOVE IT" % ("DOUBLE-TAP" if Device.is_phone else "DOUBLE-CLICK")
+	)
 	_references.clear()
 	_available.clear()
 	var library := Groups.library.level_library

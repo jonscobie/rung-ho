@@ -84,14 +84,17 @@ offset_top = -9.0
 mouse_filter = 2
 
 [node name="LevelPicker" parent="." instance=ExtResource("3")]
+layout_mode = 1
 unique_name_in_owner = true
 visible = false
 for_editing = true
 
 [node name="DetailsPanel" parent="." instance=ExtResource("4")]
+layout_mode = 1
 unique_name_in_owner = true
 visible = false
 
 [node name="ConfirmPanel" parent="." instance=ExtResource("5")]
+layout_mode = 1
 unique_name_in_owner = true
 visible = false

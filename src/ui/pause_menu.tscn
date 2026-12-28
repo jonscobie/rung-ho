@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://src/ui/pause_menu.gd" id="1"]
 [ext_resource type="PackedScene" path="res://src/ui/options_panel.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://src/ui/help_panel.tscn" id="3"]
 
 [node name="PauseMenu" type="CenterContainer"]
 process_mode = 3
@@ -29,10 +30,18 @@ text = "RESUME"
 unique_name_in_owner = true
 text = "OPTIONS"
 
+[node name="Help" type="Button" parent="Panel/Rows"]
+unique_name_in_owner = true
+text = "HELP"
+
 [node name="Quit" type="Button" parent="Panel/Rows"]
 unique_name_in_owner = true
 text = "QUIT GAME"
 
 [node name="OptionsPanel" parent="." instance=ExtResource("2")]
+unique_name_in_owner = true
+visible = false
+
+[node name="HelpPanel" parent="." instance=ExtResource("3")]
 unique_name_in_owner = true
 visible = false

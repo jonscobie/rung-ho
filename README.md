@@ -66,6 +66,8 @@ Change the movement, jump and hammer keys under **Options**.
 
 ## How to play
 
+The same advice is in the game, under **Help** in the main and pause menus.
+
 - Walk into a hammer to sling it over your shoulder, then use it when you need it. While swinging, you
   smash barrels and fireballs, but cannot jump or climb.
 - Jumping over a barrel scores 100, or more for several at once. Smashing scores 300, and

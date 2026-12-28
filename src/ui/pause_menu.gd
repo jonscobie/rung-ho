@@ -6,6 +6,7 @@ signal quit_requested
 
 @onready var _resume: Button = %Resume
 @onready var _options: OptionsPanel = %OptionsPanel
+@onready var _help: HelpPanel = %HelpPanel
 
 
 func _ready() -> void:
@@ -13,6 +14,8 @@ func _ready() -> void:
 	_resume.pressed.connect(close)
 	var options_button: Button = %Options
 	options_button.pressed.connect(_options.open)
+	var help_button: Button = %Help
+	help_button.pressed.connect(_help.open)
 	var quit_button: Button = %Quit
 	quit_button.pressed.connect(_on_quit_pressed)
 	closed.connect(_on_closed)

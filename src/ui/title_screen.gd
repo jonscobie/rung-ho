@@ -11,9 +11,11 @@ extends Control
 @onready var _picker: LevelPicker = %LevelPicker
 @onready var _scores_button: Button = %HighScores
 @onready var _options_button: Button = %Options
+@onready var _help_button: Button = %Help
 @onready var _quit: Button = %Quit
 @onready var _options: OptionsPanel = %OptionsPanel
 @onready var _high_scores: HighScoresPanel = %HighScoresPanel
+@onready var _help: HelpPanel = %HelpPanel
 
 
 func _ready() -> void:
@@ -31,6 +33,7 @@ func _ready() -> void:
 	_picker.level_chosen.connect(_on_level_chosen)
 	_connect_button(_scores_button, _high_scores.open)
 	_connect_button(_options_button, _options.open)
+	_connect_button(_help_button, _help.open)
 	_connect_button(_quit, get_tree().quit)
 	_play.grab_focus()
 

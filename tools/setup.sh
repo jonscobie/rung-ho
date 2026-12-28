@@ -63,7 +63,8 @@ install_templates() {
 }
 
 install_python() {
-	[[ -x "$tools/venv/bin/python" ]] || python3 -m venv "$tools/venv"
+	# A venv stores its own path, so it stops working if the project folder is moved or renamed.
+	grep -qsF "$tools/venv/bin/python" "$tools/venv/bin/pip" || python3 -m venv --clear "$tools/venv"
 	"$tools/venv/bin/pip" install --quiet --disable-pip-version-check \
 		"gdtoolkit==${GDTOOLKIT_VERSION}" "pillow==${PILLOW_VERSION}"
 	echo "python: ready"

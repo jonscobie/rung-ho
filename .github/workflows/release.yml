@@ -14,7 +14,7 @@ jobs:
     name: tag matches version
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: tools/version.sh "$GITHUB_REF_NAME"
 
   checks:
@@ -28,7 +28,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: rung-ho-packages
           path: packages

@@ -5,12 +5,12 @@ config_version=5
 
 [application]
 
-config/name="Girder Panic"
+config/name="Rung Ho!"
 config/description="A barrel-dodging arcade platformer with a built-in level editor."
 config/version="0.1.0"
 run/main_scene="res://src/ui/title_screen.tscn"
 config/use_custom_user_dir=true
-config/custom_user_dir_name="girder-panic"
+config/custom_user_dir_name="rung-ho"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://assets/generated/icon.png"
 boot_splash/bg_color=Color(0.043, 0.047, 0.09, 1)

@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call: # used by release.yml
 
 permissions:
   contents: read
@@ -32,7 +33,26 @@ jobs:
       - if: matrix.target == 'package'
         uses: actions/upload-artifact@v4
         with:
-          name: girder-panic-linux
-          path: |
-            build/linux
-            build/packages
+          name: rung-ho-packages
+          path: build/packages
+          if-no-files-found: error
+
+  windows:
+    name: runs on Windows
+    needs: check
+    runs-on: windows-2022
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: rung-ho-packages
+      - name: Start the game without a display and check that it exits cleanly
+        shell: pwsh
+        timeout-minutes: 3
+        run: |
+          Expand-Archive rung-ho-*-windows-x86_64.zip -DestinationPath game
+          $exe = (Get-ChildItem game -Recurse -Filter rung-ho.exe).FullName
+          $run = Start-Process $exe -ArgumentList '--headless', '--quit-after', '120' `
+            -Wait -PassThru -RedirectStandardOutput out.txt -RedirectStandardError err.txt
+          Get-Content out.txt, err.txt
+          if ($run.ExitCode -ne 0) { throw "Exit code $($run.ExitCode)" }
+          if (Select-String -Path out.txt, err.txt -Pattern 'SCRIPT ERROR' -Quiet) { throw 'Script error' }

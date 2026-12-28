@@ -1,5 +1,5 @@
 # Describes the .deb and .rpm packages. Built by `make package`, which sets VERSION.
-name: girder-panic
+name: rung-ho
 arch: amd64
 platform: linux
 version: ${VERSION}
@@ -8,7 +8,7 @@ section: games
 priority: optional
 maintainer: Jon Scobie <jonscobie@users.noreply.github.com>
 vendor: Jon Scobie
-homepage: https://github.com/jonscobie/girder-panic
+homepage: https://github.com/jonscobie/rung-ho
 license: MIT
 # Drops the group write permission that files have in a working copy.
 umask: 0o022
@@ -18,27 +18,27 @@ description: |
   built-in level editor, and level groups with their own top scores.
 
 contents:
-  - src: build/linux/girder-panic.x86_64
-    dst: /usr/bin/girder-panic
+  - src: build/linux/rung-ho.x86_64
+    dst: /usr/bin/rung-ho
     file_info: { mode: 0755 }
-  - src: packaging/linux/girder-panic.desktop
-    dst: /usr/share/applications/girder-panic.desktop
-  - src: packaging/linux/io.github.jonscobie.girder_panic.metainfo.xml
-    dst: /usr/share/metainfo/io.github.jonscobie.girder_panic.metainfo.xml
+  - src: packaging/linux/rung-ho.desktop
+    dst: /usr/share/applications/rung-ho.desktop
+  - src: packaging/linux/io.github.jonscobie.rung_ho.metainfo.xml
+    dst: /usr/share/metainfo/io.github.jonscobie.rung_ho.metainfo.xml
   - src: assets/generated/icon.png
-    dst: /usr/share/icons/hicolor/256x256/apps/girder-panic.png
+    dst: /usr/share/icons/hicolor/256x256/apps/rung-ho.png
   # Unlike dpkg, rpm only removes directories that the package lists.
-  - dst: /usr/share/doc/girder-panic
+  - dst: /usr/share/doc/rung-ho
     type: dir
     packager: rpm
   - src: LICENSE
-    dst: /usr/share/doc/girder-panic/copyright
+    dst: /usr/share/doc/rung-ho/copyright
   - src: THIRD_PARTY.md
-    dst: /usr/share/doc/girder-panic/THIRD_PARTY.md
-  - src: packaging/linux/GODOT_LICENSE.txt
-    dst: /usr/share/doc/girder-panic/GODOT_LICENSE.txt
-  - src: packaging/linux/GODOT_COPYRIGHT.txt
-    dst: /usr/share/doc/girder-panic/GODOT_COPYRIGHT.txt
+    dst: /usr/share/doc/rung-ho/THIRD_PARTY.md
+  - src: packaging/GODOT_LICENSE.txt
+    dst: /usr/share/doc/rung-ho/GODOT_LICENSE.txt
+  - src: packaging/GODOT_COPYRIGHT.txt
+    dst: /usr/share/doc/rung-ho/GODOT_COPYRIGHT.txt
 
 # The engine loads these libraries at run time, so they cannot be detected automatically.
 overrides:

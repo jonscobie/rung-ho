@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.jonscobie.girder_panic</id>
-  <name>Girder Panic</name>
+  <id>io.github.jonscobie.rung_ho</id>
+  <name>Rung Ho!</name>
   <summary>Barrel-dodging arcade platformer with a level editor</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
@@ -12,8 +12,8 @@
     <p>Climb the girders, dodge or smash what Old Clanker throws at you, and rescue Ada, the inventor who built him.</p>
     <p>Play ten levels that loop with rising difficulty, or make your own in the built-in editor and arrange them into groups with their own top scores.</p>
   </description>
-  <launchable type="desktop-id">girder-panic.desktop</launchable>
-  <url type="homepage">https://github.com/jonscobie/girder-panic</url>
+  <launchable type="desktop-id">rung-ho.desktop</launchable>
+  <url type="homepage">https://github.com/jonscobie/rung-ho</url>
   <content_rating type="oars-1.1">
     <content_attribute id="violence-cartoon">mild</content_attribute>
   </content_rating>

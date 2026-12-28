@@ -1,4 +1,4 @@
-# Girder Panic
+# Rung Ho!
 
 A barrel-dodging arcade platformer, built with [Godot](https://godotengine.org).
 Climb the girders, dodge or smash what Old Clanker throws at you, and rescue Ada,
@@ -12,19 +12,31 @@ the inventor who built him and the only one who can switch him off.
 - Rebindable keys, gamepad support and full screen
 - Plays entirely offline
 
-Linux is the supported platform. The code has nothing Linux-specific in it, but other
-platforms have not been tested.
+Linux is the main platform. There is also a Windows build, which is new and lightly tested.
 
 ## Install
 
-Packages are for 64-bit Intel and AMD systems from about 2018 onwards.
+Downloads are on the [releases page](https://github.com/jonscobie/rung-ho/releases),
+for 64-bit Intel and AMD systems.
+
+### Linux
+
+For distributions from about 2018 onwards.
 
 ```sh
-sudo apt install ./girder-panic_*_amd64.deb     # Debian, Ubuntu, Mint
-sudo dnf install ./girder-panic-*.x86_64.rpm    # Fedora
+sudo apt install ./rung-ho_*_amd64.deb     # Debian, Ubuntu, Mint
+sudo dnf install ./rung-ho-*.x86_64.rpm    # Fedora
 ```
 
-Settings, levels and scores are kept in `~/.local/share/girder-panic` when you uninstall.
+Settings, levels and scores are kept in `~/.local/share/rung-ho` when you uninstall.
+
+### Windows
+
+For Windows 10 or later. Unpack the `windows-x86_64.zip` file and run `rung-ho.exe`.
+The game is not signed, so Windows may warn about an unknown publisher the first time. To
+continue, choose **More info**, then **Run anyway**.
+
+Settings, levels and scores are kept in `%APPDATA%\rung-ho`.
 
 ## Build and run
 
@@ -34,8 +46,8 @@ including Godot, is downloaded into `.tools/` and checked against its published 
 ```sh
 make setup          # once; downloads over 1 GB of export templates
 make run            # play from source
-make export-linux   # writes build/linux/girder-panic.x86_64
-make package        # writes a .deb and .rpm to build/packages
+make export-linux   # writes build/linux/rung-ho.x86_64
+make package        # writes a .deb, .rpm and Windows .zip to build/packages
 ```
 
 Run `make` to list every target.
@@ -86,7 +98,8 @@ starting point. The status line shows the first thing to fix, and problems are c
 **Info** sets the title and difficulty. **Test**, or F5, plays the level, and leaving the
 game returns you to the editor. Ctrl+Z, Ctrl+Y, Ctrl+S and Delete work as usual.
 
-Levels are JSON files in `~/.local/share/girder-panic/levels`. To share one, send the file.
+Levels are JSON files in `~/.local/share/rung-ho/levels`, or `%APPDATA%\rung-ho\levels`
+on Windows. **Open level folder** in the level list takes you there. To share one, send the file.
 To play one, copy it there and choose **Custom levels**, or add it to a group. Levels played
 from **Custom levels** or the editor are for practice and do not count towards top scores.
 

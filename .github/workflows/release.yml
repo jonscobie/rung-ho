@@ -1,0 +1,42 @@
+# Pushing a tag such as v1.2.3 runs every check, then drafts a release with the packages
+# attached. Nothing is public until the draft is published by hand on GitHub.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: tag matches version
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: tools/version.sh "$GITHUB_REF_NAME"
+
+  checks:
+    needs: version
+    uses: ./.github/workflows/ci.yml
+
+  draft:
+    name: draft release
+    needs: checks
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: rung-ho-packages
+          path: packages
+      - run: sha256sum --check SHA256SUMS
+        working-directory: packages
+      - run: >
+          gh release create "$GITHUB_REF_NAME" packages/*
+          --repo "$GITHUB_REPOSITORY" --verify-tag --draft --generate-notes
+          --title "Rung Ho! ${GITHUB_REF_NAME#v}"
+        env:
+          GH_TOKEN: ${{ github.token }}

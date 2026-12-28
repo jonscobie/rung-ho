@@ -5,11 +5,11 @@ TOOLS  := .tools
 GODOT  := $(TOOLS)/godot
 VENV   := $(TOOLS)/venv/bin
 SOURCES := src test
-BINARY := build/linux/girder-panic.x86_64
+BINARY := build/linux/rung-ho.x86_64
 
 .DEFAULT_GOAL := help
 .PHONY: help setup run edit assets import format lint test test-unit test-integration test-levels check \
-	export-linux package clean
+	export-linux export-windows package clean
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -55,8 +55,15 @@ export-linux: import ## Build the Linux release binary
 	mkdir -p $(dir $(BINARY))
 	$(GODOT) --headless --path . --export-release "Linux" $(BINARY)
 
-package: export-linux ## Build the .deb and .rpm into build/packages/
-	tools/package_linux.sh
+export-windows: import ## Build the Windows release binary
+	mkdir -p build/windows
+	$(GODOT) --headless --path . --export-release "Windows" build/windows/rung-ho.exe
+
+# The exports share a cache, so they run one after the other even under `make -j`.
+package: ## Build the .deb, .rpm and Windows .zip into build/packages/
+	$(MAKE) export-linux
+	$(MAKE) export-windows
+	tools/package.sh
 
 clean: ## Remove build output and the import cache
 	rm -rf build .godot

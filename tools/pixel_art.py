@@ -486,3 +486,10 @@ def build_icon(strips: dict[str, Strip]) -> Image.Image:
         frame = source.frames[0]
         icon.paste(frame, position, frame)
     return icon.resize((256, 256), Image.Resampling.NEAREST)
+
+
+def save_windows_icon(source: Path, target: Path) -> None:
+    sizes = [16, 24, 32, 48, 64, 128, 256]
+    with Image.open(source) as icon:
+        frames = [icon.resize((size, size), Image.Resampling.BOX) for size in sizes]
+    frames[-1].save(target, sizes=[(s, s) for s in sizes], append_images=frames[:-1])

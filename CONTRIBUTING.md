@@ -47,6 +47,20 @@ assets by name through `AssetCatalog`. To use other artwork, make another catalo
 with the same names and point `src/services/assets.gd` at it. Record the source and licence
 in `THIRD_PARTY.md`.
 
+## Making a release
+
+1. Set `config/version` in `project.godot`, then commit and push.
+2. Tag that commit with the same version and push the tag:
+
+   ```sh
+   git tag -s v1.2.3 -m "Rung Ho! 1.2.3"
+   git push origin v1.2.3
+   ```
+
+3. GitHub runs every check, builds the packages and drafts a release. If the tag and the
+   version differ, it stops at once.
+4. Edit the notes on the draft and publish it.
+
 ## Changing Godot version
 
 Edit `tools/versions.env`, run `make setup`, and update `addons/gut` to the

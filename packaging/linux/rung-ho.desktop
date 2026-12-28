@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=Girder Panic
+Name=Rung Ho!
 GenericName=Arcade platformer
 Comment=Climb the girders, dodge the barrels and rescue Ada
-Exec=girder-panic
-Icon=girder-panic
+Exec=rung-ho
+Icon=rung-ho
 Terminal=false
 Categories=Game;ArcadeGame;
 Keywords=platformer;retro;barrels;

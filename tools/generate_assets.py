@@ -59,6 +59,7 @@ def main() -> None:
     for name, strip in strips.items():
         strip.save(OUTPUT / f"{name}.png")
     pixel_art.build_icon(strips).save(OUTPUT / "icon.png")
+    pixel_art.save_windows_icon(OUTPUT / "icon.png", OUTPUT / "icon.ico")
     pixel_font.save(OUTPUT)
     sound_names = sounds.save_all(OUTPUT)
     write_catalog(strips, sound_names)

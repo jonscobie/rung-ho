@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/actors/item.gd" id="1"]
+[ext_resource type="Script" path="res://src/actors/strip_sprite.gd" id="2"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(10, 14)
+
+[node name="HammerPickup" type="Area2D"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1")
+kind = 0
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("shape")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+script = ExtResource("2")
+animation = &"hammer"

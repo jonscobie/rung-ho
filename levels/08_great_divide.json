@@ -1,0 +1,209 @@
+{
+  "format": 1,
+  "title": "GREAT DIVIDE",
+  "author": "Girder Panic",
+  "tuning": {
+    "barrel_interval": 2.0,
+    "barrel_speed": 110,
+    "ladder_chance": 0.45,
+    "bonus": 8500
+  },
+  "girders": [
+    [
+      0,
+      344,
+      640,
+      344
+    ],
+    [
+      0,
+      288,
+      256,
+      296
+    ],
+    [
+      384,
+      296,
+      640,
+      288
+    ],
+    [
+      0,
+      240,
+      256,
+      232
+    ],
+    [
+      384,
+      232,
+      640,
+      240
+    ],
+    [
+      0,
+      176,
+      256,
+      184
+    ],
+    [
+      384,
+      184,
+      640,
+      176
+    ],
+    [
+      48,
+      120,
+      592,
+      136
+    ],
+    [
+      280,
+      72,
+      440,
+      72
+    ]
+  ],
+  "ladders": [
+    {
+      "x": 40,
+      "top": 288,
+      "bottom": 344,
+      "broken": false
+    },
+    {
+      "x": 600,
+      "top": 288,
+      "bottom": 344,
+      "broken": false
+    },
+    {
+      "x": 160,
+      "top": 296,
+      "bottom": 344,
+      "broken": true
+    },
+    {
+      "x": 216,
+      "top": 232,
+      "bottom": 296,
+      "broken": false
+    },
+    {
+      "x": 424,
+      "top": 232,
+      "bottom": 296,
+      "broken": false
+    },
+    {
+      "x": 56,
+      "top": 176,
+      "bottom": 240,
+      "broken": false
+    },
+    {
+      "x": 160,
+      "top": 184,
+      "bottom": 232,
+      "broken": true
+    },
+    {
+      "x": 584,
+      "top": 176,
+      "bottom": 240,
+      "broken": true
+    },
+    {
+      "x": 200,
+      "top": 128,
+      "bottom": 184,
+      "broken": false
+    },
+    {
+      "x": 440,
+      "top": 128,
+      "bottom": 184,
+      "broken": false
+    },
+    {
+      "x": 400,
+      "top": 72,
+      "bottom": 128,
+      "broken": false
+    }
+  ],
+  "lifts": [
+    {
+      "x": 288,
+      "top": 184,
+      "bottom": 344
+    },
+    {
+      "x": 352,
+      "top": 184,
+      "bottom": 296
+    }
+  ],
+  "markers": [
+    {
+      "kind": "player",
+      "x": 176,
+      "y": 344
+    },
+    {
+      "kind": "goal",
+      "x": 312,
+      "y": 72
+    },
+    {
+      "kind": "boss",
+      "x": 88,
+      "y": 120
+    },
+    {
+      "kind": "hammer",
+      "x": 104,
+      "y": 264
+    },
+    {
+      "kind": "hammer",
+      "x": 520,
+      "y": 216
+    },
+    {
+      "kind": "pickup",
+      "x": 16,
+      "y": 176
+    },
+    {
+      "kind": "pickup",
+      "x": 616,
+      "y": 176
+    },
+    {
+      "kind": "pickup",
+      "x": 472,
+      "y": 288
+    },
+    {
+      "kind": "fireball",
+      "x": 120,
+      "y": 232
+    },
+    {
+      "kind": "fireball",
+      "x": 560,
+      "y": 232
+    },
+    {
+      "kind": "fireball",
+      "x": 520,
+      "y": 176
+    },
+    {
+      "kind": "fireball",
+      "x": 480,
+      "y": 344
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+extends GutTest
+
+const GAME := preload("res://src/game/game_screen.tscn")
+
+var _screen: GameScreen
+
+
+func before_each() -> void:
+	_screen = GAME.instantiate()
+
+
+func after_each() -> void:
+	get_tree().paused = false
+	Sfx.stop_music()
+
+
+func _wait_for(phase: GameScreen.Phase) -> void:
+	for _i in 600:
+		if _screen.phase == phase:
+			return
+		await wait_physics_frames(1)
+	fail_test("Phase %s was never reached" % GameScreen.Phase.keys()[phase])
+
+
+func test_campaign_loses_lives_until_game_over() -> void:
+	_screen.configure_campaign()
+	add_child_autofree(_screen)
+	assert_eq(_screen.phase, GameScreen.Phase.READY)
+	for remaining: int in [2, 1, 0]:
+		await _wait_for(GameScreen.Phase.PLAYING)
+		_screen.world.player.die()
+		await wait_physics_frames(110)
+		assert_eq(_screen.session.lives, remaining)
+	assert_eq(_screen.phase, GameScreen.Phase.OVER)
+
+
+func test_completing_a_level_awards_the_bonus_and_advances() -> void:
+	_screen.configure_campaign()
+	add_child_autofree(_screen)
+	await _wait_for(GameScreen.Phase.PLAYING)
+	_screen.world.goal_reached.emit()
+	assert_eq(_screen.phase, GameScreen.Phase.CLEARED)
+	assert_gt(_screen.session.score.score, 0)
+	await _wait_for(GameScreen.Phase.READY)
+	assert_eq(_screen.session.level_number(), 2)
+
+
+func test_single_level_has_unlimited_attempts_then_returns() -> void:
+	var exits: Array[int] = []
+	_screen.configure_single(TestLevels.two_floors(), func() -> void: exits.append(1))
+	add_child_autofree(_screen)
+	await _wait_for(GameScreen.Phase.PLAYING)
+	_screen.world.player.die()
+	await wait_physics_frames(110)
+	assert_eq(_screen.session.lives, GameSession.STARTING_LIVES)
+	await _wait_for(GameScreen.Phase.PLAYING)
+	_screen.world.goal_reached.emit()
+	await wait_physics_frames(160)
+	assert_eq(exits.size(), 1)
+
+
+func test_pause_stops_the_world() -> void:
+	_screen.configure_campaign()
+	add_child_autofree(_screen)
+	await _wait_for(GameScreen.Phase.PLAYING)
+	var event := InputEventAction.new()
+	event.action = InputBindings.PAUSE
+	event.pressed = true
+	_screen._unhandled_input(event)
+	assert_true(get_tree().paused)
+	var menu: PauseMenu = _screen.get_node("%PauseMenu")
+	assert_true(menu.visible)
+	menu.close()
+	assert_false(get_tree().paused)

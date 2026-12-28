@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "title": "STEAM TOWER",
+  "author": "Girder Panic",
+  "tuning": {
+    "barrel_interval": 2.2,
+    "barrel_speed": 105,
+    "ladder_chance": 0.4,
+    "bonus": 8000
+  },
+  "girders": [
+    [
+      0,
+      344,
+      640,
+      344
+    ],
+    [
+      80,
+      296,
+      560,
+      296
+    ],
+    [
+      112,
+      248,
+      528,
+      248
+    ],
+    [
+      144,
+      200,
+      496,
+      200
+    ],
+    [
+      176,
+      152,
+      464,
+      152
+    ],
+    [
+      208,
+      104,
+      432,
+      104
+    ],
+    [
+      208,
+      56,
+      328,
+      56
+    ]
+  ],
+  "ladders": [
+    {
+      "x": 112,
+      "top": 296,
+      "bottom": 344,
+      "broken": false
+    },
+    {
+      "x": 520,
+      "top": 296,
+      "bottom": 344,
+      "broken": false
+    },
+    {
+      "x": 320,
+      "top": 248,
+      "bottom": 296,
+      "broken": false
+    },
+    {
+      "x": 160,
+      "top": 248,
+      "bottom": 296,
+      "broken": true
+    },
+    {
+      "x": 480,
+      "top": 248,
+      "bottom": 296,
+      "broken": true
+    },
+    {
+      "x": 176,
+      "top": 200,
+      "bottom": 248,
+      "broken": false
+    },
+    {
+      "x": 464,
+      "top": 200,
+      "bottom": 248,
+      "broken": false
+    },
+    {
+      "x": 320,
+      "top": 152,
+      "bottom": 200,
+      "broken": false
+    },
+    {
+      "x": 208,
+      "top": 152,
+      "bottom": 200,
+      "broken": true
+    },
+    {
+      "x": 240,
+      "top": 104,
+      "bottom": 152,
+      "broken": false
+    },
+    {
+      "x": 352,
+      "top": 104,
+      "bottom": 152,
+      "broken": true
+    },
+    {
+      "x": 312,
+      "top": 56,
+      "bottom": 104,
+      "broken": false
+    }
+  ],
+  "lifts": [],
+  "markers": [
+    {
+      "kind": "player",
+      "x": 320,
+      "y": 344
+    },
+    {
+      "kind": "goal",
+      "x": 240,
+      "y": 56
+    },
+    {
+      "kind": "boss",
+      "x": 400,
+      "y": 104
+    },
+    {
+      "kind": "hammer",
+      "x": 240,
+      "y": 272
+    },
+    {
+      "kind": "hammer",
+      "x": 400,
+      "y": 176
+    },
+    {
+      "kind": "pickup",
+      "x": 16,
+      "y": 344
+    },
+    {
+      "kind": "pickup",
+      "x": 624,
+      "y": 344
+    },
+    {
+      "kind": "pickup",
+      "x": 440,
+      "y": 152
+    },
+    {
+      "kind": "fireball",
+      "x": 560,
+      "y": 344
+    },
+    {
+      "kind": "fireball",
+      "x": 480,
+      "y": 248
+    },
+    {
+      "kind": "fireball",
+      "x": 208,
+      "y": 200
+    }
+  ]
+}

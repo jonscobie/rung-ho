@@ -1,0 +1,66 @@
+; Engine configuration file.
+; Edit through the Godot editor where possible.
+
+config_version=5
+
+[application]
+
+config/name="Girder Panic"
+config/description="A barrel-dodging arcade platformer with a built-in level editor."
+config/version="0.1.0"
+run/main_scene="res://src/ui/title_screen.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="girder-panic"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://assets/generated/icon.png"
+boot_splash/bg_color=Color(0.043, 0.047, 0.09, 1)
+boot_splash/show_image=false
+
+[autoload]
+
+Assets="*res://src/services/assets.gd"
+Settings="*res://src/services/settings.gd"
+Pointer="*res://src/services/pointer.gd"
+InputBindings="*res://src/services/input_bindings.gd"
+Sfx="*res://src/services/sfx.gd"
+Scores="*res://src/services/scores.gd"
+SceneRouter="*res://src/services/scene_router.gd"
+
+[debug]
+
+gdscript/warnings/untyped_declaration=2
+gdscript/warnings/unsafe_property_access=2
+gdscript/warnings/unsafe_method_access=2
+gdscript/warnings/unsafe_cast=2
+gdscript/warnings/unsafe_call_argument=2
+gdscript/warnings/unused_variable=2
+gdscript/warnings/unused_parameter=2
+gdscript/warnings/shadowed_variable=2
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="viewport"
+window/stretch/scale_mode="integer"
+
+[gui]
+
+theme/custom="res://assets/ui_theme.tres"
+
+[layer_names]
+
+2d_physics/layer_1="girders"
+2d_physics/layer_2="player"
+2d_physics/layer_3="hazards"
+2d_physics/layer_4="items"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.043, 0.047, 0.09, 1)
+2d/snap/snap_2d_transforms_to_pixel=true

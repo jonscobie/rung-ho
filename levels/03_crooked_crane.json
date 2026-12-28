@@ -1,0 +1,224 @@
+{
+  "format": 1,
+  "title": "CROOKED CRANE",
+  "author": "Girder Panic",
+  "tuning": {
+    "barrel_interval": 2.8,
+    "barrel_speed": 88,
+    "ladder_chance": 0.3,
+    "bonus": 7000
+  },
+  "girders": [
+    [
+      0,
+      344,
+      640,
+      344
+    ],
+    [
+      0,
+      284,
+      288,
+      300
+    ],
+    [
+      352,
+      300,
+      600,
+      284
+    ],
+    [
+      48,
+      244,
+      288,
+      228
+    ],
+    [
+      352,
+      228,
+      640,
+      244
+    ],
+    [
+      0,
+      172,
+      288,
+      188
+    ],
+    [
+      352,
+      188,
+      600,
+      172
+    ],
+    [
+      40,
+      132,
+      600,
+      116
+    ],
+    [
+      240,
+      72,
+      440,
+      72
+    ]
+  ],
+  "ladders": [
+    {
+      "x": 40,
+      "top": 288,
+      "bottom": 344,
+      "broken": false
+    },
+    {
+      "x": 272,
+      "top": 296,
+      "bottom": 344,
+      "broken": true
+    },
+    {
+      "x": 368,
+      "top": 296,
+      "bottom": 344,
+      "broken": true
+    },
+    {
+      "x": 568,
+      "top": 288,
+      "bottom": 344,
+      "broken": false
+    },
+    {
+      "x": 120,
+      "top": 240,
+      "bottom": 288,
+      "broken": false
+    },
+    {
+      "x": 264,
+      "top": 232,
+      "bottom": 296,
+      "broken": false
+    },
+    {
+      "x": 376,
+      "top": 232,
+      "bottom": 296,
+      "broken": false
+    },
+    {
+      "x": 544,
+      "top": 240,
+      "bottom": 288,
+      "broken": true
+    },
+    {
+      "x": 72,
+      "top": 176,
+      "bottom": 240,
+      "broken": false
+    },
+    {
+      "x": 200,
+      "top": 184,
+      "bottom": 232,
+      "broken": true
+    },
+    {
+      "x": 400,
+      "top": 184,
+      "bottom": 232,
+      "broken": false
+    },
+    {
+      "x": 576,
+      "top": 176,
+      "bottom": 240,
+      "broken": false
+    },
+    {
+      "x": 96,
+      "top": 128,
+      "bottom": 176,
+      "broken": false
+    },
+    {
+      "x": 248,
+      "top": 128,
+      "bottom": 184,
+      "broken": true
+    },
+    {
+      "x": 560,
+      "top": 120,
+      "bottom": 176,
+      "broken": true
+    },
+    {
+      "x": 272,
+      "top": 72,
+      "bottom": 128,
+      "broken": false
+    }
+  ],
+  "lifts": [
+    {
+      "x": 320,
+      "top": 184,
+      "bottom": 344
+    }
+  ],
+  "markers": [
+    {
+      "kind": "player",
+      "x": 232,
+      "y": 344
+    },
+    {
+      "kind": "goal",
+      "x": 408,
+      "y": 72
+    },
+    {
+      "kind": "boss",
+      "x": 560,
+      "y": 116
+    },
+    {
+      "kind": "hammer",
+      "x": 176,
+      "y": 264
+    },
+    {
+      "kind": "hammer",
+      "x": 520,
+      "y": 152
+    },
+    {
+      "kind": "pickup",
+      "x": 24,
+      "y": 344
+    },
+    {
+      "kind": "pickup",
+      "x": 272,
+      "y": 228
+    },
+    {
+      "kind": "pickup",
+      "x": 616,
+      "y": 240
+    },
+    {
+      "kind": "fireball",
+      "x": 120,
+      "y": 344
+    },
+    {
+      "kind": "fireball",
+      "x": 480,
+      "y": 232
+    }
+  ]
+}

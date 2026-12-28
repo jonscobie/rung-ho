@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: lint, tools: python }
+          - { target: test-unit, tools: godot }
+          - { target: test-integration, tools: godot }
+          - { target: export-linux, tools: godot templates }
+    name: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .tools
+          key: tools-${{ matrix.target }}-${{ hashFiles('tools/versions.env', 'tools/setup.sh') }}
+      - run: tools/setup.sh ${{ matrix.tools }}
+      - run: make ${{ matrix.target }}
+      - if: matrix.target == 'export-linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: girder-panic-linux
+          path: build/linux

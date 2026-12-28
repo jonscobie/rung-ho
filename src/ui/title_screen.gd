@@ -1,0 +1,41 @@
+class_name TitleScreen
+extends Control
+## The main menu.
+
+@onready var _play: Button = %Play
+@onready var _custom: Button = %Custom
+@onready var _editor: Button = %Editor
+@onready var _picker: LevelPicker = %LevelPicker
+@onready var _scores_button: Button = %HighScores
+@onready var _options_button: Button = %Options
+@onready var _quit: Button = %Quit
+@onready var _options: OptionsPanel = %OptionsPanel
+@onready var _high_scores: HighScoresPanel = %HighScoresPanel
+
+
+func _ready() -> void:
+	var project_name: String = ProjectSettings.get_setting("application/config/name")
+	var title: Label = %Title
+	title.text = project_name
+	var top: Label = %Top
+	top.text = "TOP SCORE %06d" % Scores.table.top_score()
+	var version: Label = %Version
+	version.text = "V%s" % ProjectSettings.get_setting("application/config/version")
+	_connect_button(_play, SceneRouter.play_campaign)
+	_connect_button(_custom, _picker.open)
+	_connect_button(_editor, SceneRouter.show_editor)
+	_picker.level_chosen.connect(_on_level_chosen)
+	_connect_button(_scores_button, _high_scores.open)
+	_connect_button(_options_button, _options.open)
+	_connect_button(_quit, get_tree().quit)
+	_play.grab_focus()
+
+
+func _connect_button(button: Button, action: Callable) -> void:
+	button.pressed.connect(Sfx.play.bind(&"menu_select"))
+	button.pressed.connect(action)
+	button.focus_entered.connect(Sfx.play.bind(&"menu_move"))
+
+
+func _on_level_chosen(level: LevelData, _path: String) -> void:
+	SceneRouter.play_level(level, SceneRouter.show_title)

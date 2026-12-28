@@ -1,0 +1,253 @@
+[gd_resource type="Resource" script_class="AssetCatalog" format=3]
+
+[ext_resource type="Script" path="res://src/services/asset_catalog.gd" id="catalog"]
+[ext_resource type="Script" path="res://src/services/strip_animation.gd" id="strip"]
+[ext_resource type="Texture2D" path="res://assets/generated/player_idle.png" id="t_player_idle"]
+[ext_resource type="Texture2D" path="res://assets/generated/player_walk.png" id="t_player_walk"]
+[ext_resource type="Texture2D" path="res://assets/generated/player_jump.png" id="t_player_jump"]
+[ext_resource type="Texture2D" path="res://assets/generated/player_climb.png" id="t_player_climb"]
+[ext_resource type="Texture2D" path="res://assets/generated/player_hammer_up.png" id="t_player_hammer_up"]
+[ext_resource type="Texture2D" path="res://assets/generated/player_hammer_down.png" id="t_player_hammer_down"]
+[ext_resource type="Texture2D" path="res://assets/generated/player_die.png" id="t_player_die"]
+[ext_resource type="Texture2D" path="res://assets/generated/player_carry_idle.png" id="t_player_carry_idle"]
+[ext_resource type="Texture2D" path="res://assets/generated/player_carry_walk.png" id="t_player_carry_walk"]
+[ext_resource type="Texture2D" path="res://assets/generated/player_carry_jump.png" id="t_player_carry_jump"]
+[ext_resource type="Texture2D" path="res://assets/generated/player_carry_climb.png" id="t_player_carry_climb"]
+[ext_resource type="Texture2D" path="res://assets/generated/goal.png" id="t_goal"]
+[ext_resource type="Texture2D" path="res://assets/generated/help.png" id="t_help"]
+[ext_resource type="Texture2D" path="res://assets/generated/heart.png" id="t_heart"]
+[ext_resource type="Texture2D" path="res://assets/generated/boss_idle.png" id="t_boss_idle"]
+[ext_resource type="Texture2D" path="res://assets/generated/boss_lift.png" id="t_boss_lift"]
+[ext_resource type="Texture2D" path="res://assets/generated/boss_throw.png" id="t_boss_throw"]
+[ext_resource type="Texture2D" path="res://assets/generated/barrel_roll.png" id="t_barrel_roll"]
+[ext_resource type="Texture2D" path="res://assets/generated/barrel_drop.png" id="t_barrel_drop"]
+[ext_resource type="Texture2D" path="res://assets/generated/fireball.png" id="t_fireball"]
+[ext_resource type="Texture2D" path="res://assets/generated/hammer.png" id="t_hammer"]
+[ext_resource type="Texture2D" path="res://assets/generated/hammer_swing.png" id="t_hammer_swing"]
+[ext_resource type="Texture2D" path="res://assets/generated/pickup.png" id="t_pickup"]
+[ext_resource type="Texture2D" path="res://assets/generated/poof.png" id="t_poof"]
+[ext_resource type="Texture2D" path="res://assets/generated/girder.png" id="t_girder"]
+[ext_resource type="Texture2D" path="res://assets/generated/lift.png" id="t_lift"]
+[ext_resource type="Texture2D" path="res://assets/generated/ladder.png" id="t_ladder"]
+[ext_resource type="AudioStream" path="res://assets/generated/jump.wav" id="s_jump"]
+[ext_resource type="AudioStream" path="res://assets/generated/score.wav" id="s_score"]
+[ext_resource type="AudioStream" path="res://assets/generated/pickup.wav" id="s_pickup"]
+[ext_resource type="AudioStream" path="res://assets/generated/smash.wav" id="s_smash"]
+[ext_resource type="AudioStream" path="res://assets/generated/throw.wav" id="s_throw"]
+[ext_resource type="AudioStream" path="res://assets/generated/die.wav" id="s_die"]
+[ext_resource type="AudioStream" path="res://assets/generated/win.wav" id="s_win"]
+[ext_resource type="AudioStream" path="res://assets/generated/game_over.wav" id="s_game_over"]
+[ext_resource type="AudioStream" path="res://assets/generated/extra_life.wav" id="s_extra_life"]
+[ext_resource type="AudioStream" path="res://assets/generated/menu_move.wav" id="s_menu_move"]
+[ext_resource type="AudioStream" path="res://assets/generated/menu_select.wav" id="s_menu_select"]
+[ext_resource type="AudioStream" path="res://assets/generated/music_level.wav" id="s_music_level"]
+[ext_resource type="AudioStream" path="res://assets/generated/music_hammer.wav" id="s_music_hammer"]
+
+[sub_resource type="Resource" id="a_player_idle"]
+script = ExtResource("strip")
+texture = ExtResource("t_player_idle")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_player_walk"]
+script = ExtResource("strip")
+texture = ExtResource("t_player_walk")
+frame_count = 4
+frames_per_second = 12.0
+
+[sub_resource type="Resource" id="a_player_jump"]
+script = ExtResource("strip")
+texture = ExtResource("t_player_jump")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_player_climb"]
+script = ExtResource("strip")
+texture = ExtResource("t_player_climb")
+frame_count = 2
+frames_per_second = 6.0
+
+[sub_resource type="Resource" id="a_player_hammer_up"]
+script = ExtResource("strip")
+texture = ExtResource("t_player_hammer_up")
+frame_count = 2
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_player_hammer_down"]
+script = ExtResource("strip")
+texture = ExtResource("t_player_hammer_down")
+frame_count = 2
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_player_die"]
+script = ExtResource("strip")
+texture = ExtResource("t_player_die")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_player_carry_idle"]
+script = ExtResource("strip")
+texture = ExtResource("t_player_carry_idle")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_player_carry_walk"]
+script = ExtResource("strip")
+texture = ExtResource("t_player_carry_walk")
+frame_count = 4
+frames_per_second = 12.0
+
+[sub_resource type="Resource" id="a_player_carry_jump"]
+script = ExtResource("strip")
+texture = ExtResource("t_player_carry_jump")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_player_carry_climb"]
+script = ExtResource("strip")
+texture = ExtResource("t_player_carry_climb")
+frame_count = 2
+frames_per_second = 6.0
+
+[sub_resource type="Resource" id="a_goal"]
+script = ExtResource("strip")
+texture = ExtResource("t_goal")
+frame_count = 6
+frames_per_second = 4.0
+
+[sub_resource type="Resource" id="a_help"]
+script = ExtResource("strip")
+texture = ExtResource("t_help")
+frame_count = 3
+frames_per_second = 1.0
+
+[sub_resource type="Resource" id="a_heart"]
+script = ExtResource("strip")
+texture = ExtResource("t_heart")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_boss_idle"]
+script = ExtResource("strip")
+texture = ExtResource("t_boss_idle")
+frame_count = 6
+frames_per_second = 5.0
+
+[sub_resource type="Resource" id="a_boss_lift"]
+script = ExtResource("strip")
+texture = ExtResource("t_boss_lift")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_boss_throw"]
+script = ExtResource("strip")
+texture = ExtResource("t_boss_throw")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_barrel_roll"]
+script = ExtResource("strip")
+texture = ExtResource("t_barrel_roll")
+frame_count = 8
+frames_per_second = 16.0
+
+[sub_resource type="Resource" id="a_barrel_drop"]
+script = ExtResource("strip")
+texture = ExtResource("t_barrel_drop")
+frame_count = 2
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_fireball"]
+script = ExtResource("strip")
+texture = ExtResource("t_fireball")
+frame_count = 2
+frames_per_second = 6.0
+
+[sub_resource type="Resource" id="a_hammer"]
+script = ExtResource("strip")
+texture = ExtResource("t_hammer")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_hammer_swing"]
+script = ExtResource("strip")
+texture = ExtResource("t_hammer_swing")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_pickup"]
+script = ExtResource("strip")
+texture = ExtResource("t_pickup")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_poof"]
+script = ExtResource("strip")
+texture = ExtResource("t_poof")
+frame_count = 3
+frames_per_second = 12.0
+
+[sub_resource type="Resource" id="a_girder"]
+script = ExtResource("strip")
+texture = ExtResource("t_girder")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_lift"]
+script = ExtResource("strip")
+texture = ExtResource("t_lift")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_ladder"]
+script = ExtResource("strip")
+texture = ExtResource("t_ladder")
+frame_count = 1
+frames_per_second = 8.0
+
+[resource]
+script = ExtResource("catalog")
+strips = Dictionary[StringName, ExtResource("strip")]({
+&"player_idle": SubResource("a_player_idle"),
+&"player_walk": SubResource("a_player_walk"),
+&"player_jump": SubResource("a_player_jump"),
+&"player_climb": SubResource("a_player_climb"),
+&"player_hammer_up": SubResource("a_player_hammer_up"),
+&"player_hammer_down": SubResource("a_player_hammer_down"),
+&"player_die": SubResource("a_player_die"),
+&"player_carry_idle": SubResource("a_player_carry_idle"),
+&"player_carry_walk": SubResource("a_player_carry_walk"),
+&"player_carry_jump": SubResource("a_player_carry_jump"),
+&"player_carry_climb": SubResource("a_player_carry_climb"),
+&"goal": SubResource("a_goal"),
+&"help": SubResource("a_help"),
+&"heart": SubResource("a_heart"),
+&"boss_idle": SubResource("a_boss_idle"),
+&"boss_lift": SubResource("a_boss_lift"),
+&"boss_throw": SubResource("a_boss_throw"),
+&"barrel_roll": SubResource("a_barrel_roll"),
+&"barrel_drop": SubResource("a_barrel_drop"),
+&"fireball": SubResource("a_fireball"),
+&"hammer": SubResource("a_hammer"),
+&"hammer_swing": SubResource("a_hammer_swing"),
+&"pickup": SubResource("a_pickup"),
+&"poof": SubResource("a_poof"),
+&"girder": SubResource("a_girder"),
+&"lift": SubResource("a_lift"),
+&"ladder": SubResource("a_ladder")
+})
+sounds = Dictionary[StringName, AudioStream]({
+&"jump": ExtResource("s_jump"),
+&"score": ExtResource("s_score"),
+&"pickup": ExtResource("s_pickup"),
+&"smash": ExtResource("s_smash"),
+&"throw": ExtResource("s_throw"),
+&"die": ExtResource("s_die"),
+&"win": ExtResource("s_win"),
+&"game_over": ExtResource("s_game_over"),
+&"extra_life": ExtResource("s_extra_life"),
+&"menu_move": ExtResource("s_menu_move"),
+&"menu_select": ExtResource("s_menu_select"),
+&"music_level": ExtResource("s_music_level"),
+&"music_hammer": ExtResource("s_music_hammer")
+})

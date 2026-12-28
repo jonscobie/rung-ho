@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/editor/details_panel.gd" id="1"]
+
+[node name="DetailsPanel" type="CenterContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Panel" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(320, 0)
+
+[node name="Rows" type="VBoxContainer" parent="Panel"]
+theme_override_constants/separation = 5
+
+[node name="Title" type="Label" parent="Panel/Rows"]
+text = "LEVEL DETAILS"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
+
+[node name="LevelTitleRow" type="HBoxContainer" parent="Panel/Rows"]
+
+[node name="Label" type="Label" parent="Panel/Rows/LevelTitleRow"]
+text = "TITLE"
+size_flags_horizontal = 3
+
+[node name="LevelTitle" type="LineEdit" parent="Panel/Rows/LevelTitleRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 0)
+
+[node name="AuthorRow" type="HBoxContainer" parent="Panel/Rows"]
+
+[node name="Label" type="Label" parent="Panel/Rows/AuthorRow"]
+text = "AUTHOR"
+size_flags_horizontal = 3
+
+[node name="Author" type="LineEdit" parent="Panel/Rows/AuthorRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 0)
+
+[node name="IntervalRow" type="HBoxContainer" parent="Panel/Rows"]
+
+[node name="Label" type="Label" parent="Panel/Rows/IntervalRow"]
+text = "TIME BETWEEN BARRELS"
+size_flags_horizontal = 3
+
+[node name="Interval" type="HSlider" parent="Panel/Rows/IntervalRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 12)
+min_value = 0.5
+max_value = 20.0
+step = 0.1
+size_flags_vertical = 4
+
+[node name="IntervalValue" type="Label" parent="Panel/Rows/IntervalRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+horizontal_alignment = 2
+
+[node name="SpeedRow" type="HBoxContainer" parent="Panel/Rows"]
+
+[node name="Label" type="Label" parent="Panel/Rows/SpeedRow"]
+text = "BARREL SPEED"
+size_flags_horizontal = 3
+
+[node name="Speed" type="HSlider" parent="Panel/Rows/SpeedRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 12)
+min_value = 30.0
+max_value = 200.0
+step = 1.0
+size_flags_vertical = 4
+
+[node name="SpeedValue" type="Label" parent="Panel/Rows/SpeedRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+horizontal_alignment = 2
+
+[node name="ChanceRow" type="HBoxContainer" parent="Panel/Rows"]
+
+[node name="Label" type="Label" parent="Panel/Rows/ChanceRow"]
+text = "LADDER CHANCE"
+size_flags_horizontal = 3
+
+[node name="Chance" type="HSlider" parent="Panel/Rows/ChanceRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 12)
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+size_flags_vertical = 4
+
+[node name="ChanceValue" type="Label" parent="Panel/Rows/ChanceRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+horizontal_alignment = 2
+
+[node name="BonusRow" type="HBoxContainer" parent="Panel/Rows"]
+
+[node name="Label" type="Label" parent="Panel/Rows/BonusRow"]
+text = "TIME BONUS"
+size_flags_horizontal = 3
+
+[node name="Bonus" type="HSlider" parent="Panel/Rows/BonusRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 12)
+min_value = 1000.0
+max_value = 20000.0
+step = 500.0
+size_flags_vertical = 4
+
+[node name="BonusValue" type="Label" parent="Panel/Rows/BonusRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+horizontal_alignment = 2
+
+[node name="Apply" type="Button" parent="Panel/Rows"]
+unique_name_in_owner = true
+text = "APPLY"
+
+[node name="Back" type="Button" parent="Panel/Rows"]
+unique_name_in_owner = true
+text = "CANCEL"

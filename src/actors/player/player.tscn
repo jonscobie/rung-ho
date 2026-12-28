@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/actors/player/player.gd" id="1"]
+[ext_resource type="Script" path="res://src/actors/strip_sprite.gd" id="2"]
+[ext_resource type="Resource" path="res://src/actors/player/player_tuning.tres" id="3"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(8, 14)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(7, 12)
+
+[sub_resource type="RectangleShape2D" id="hammer"]
+size = Vector2(16, 14)
+
+[node name="Player" type="CharacterBody2D"]
+z_index = 2
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 6.0
+platform_on_leave = 2
+script = ExtResource("1")
+tuning = ExtResource("3")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -7)
+shape = SubResource("body")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+script = ExtResource("2")
+animation = &"player_idle"
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 12
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -7)
+shape = SubResource("hurt")
+
+[node name="HammerArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="HammerArea"]
+position = Vector2(0, -8)
+shape = SubResource("hammer")
+
+[node name="Sprite" type="Sprite2D" parent="HammerArea"]
+script = ExtResource("2")
+animation = &"hammer"

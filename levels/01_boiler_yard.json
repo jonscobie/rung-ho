@@ -1,0 +1,161 @@
+{
+  "format": 1,
+  "title": "BOILER YARD",
+  "author": "Girder Panic",
+  "tuning": {
+    "barrel_interval": 3.2,
+    "barrel_speed": 80,
+    "ladder_chance": 0.25,
+    "bonus": 6000
+  },
+  "girders": [
+    [
+      0,
+      344,
+      640,
+      344
+    ],
+    [
+      40,
+      300,
+      640,
+      284
+    ],
+    [
+      0,
+      228,
+      600,
+      244
+    ],
+    [
+      40,
+      188,
+      640,
+      172
+    ],
+    [
+      0,
+      116,
+      600,
+      132
+    ],
+    [
+      240,
+      72,
+      408,
+      72
+    ]
+  ],
+  "ladders": [
+    {
+      "x": 560,
+      "top": 288,
+      "bottom": 344,
+      "broken": false
+    },
+    {
+      "x": 200,
+      "top": 296,
+      "bottom": 344,
+      "broken": true
+    },
+    {
+      "x": 88,
+      "top": 232,
+      "bottom": 296,
+      "broken": false
+    },
+    {
+      "x": 320,
+      "top": 240,
+      "bottom": 296,
+      "broken": false
+    },
+    {
+      "x": 448,
+      "top": 240,
+      "bottom": 288,
+      "broken": true
+    },
+    {
+      "x": 552,
+      "top": 176,
+      "bottom": 240,
+      "broken": false
+    },
+    {
+      "x": 280,
+      "top": 184,
+      "bottom": 232,
+      "broken": false
+    },
+    {
+      "x": 160,
+      "top": 184,
+      "bottom": 232,
+      "broken": true
+    },
+    {
+      "x": 88,
+      "top": 120,
+      "bottom": 184,
+      "broken": false
+    },
+    {
+      "x": 360,
+      "top": 128,
+      "bottom": 176,
+      "broken": false
+    },
+    {
+      "x": 480,
+      "top": 128,
+      "bottom": 176,
+      "broken": true
+    },
+    {
+      "x": 384,
+      "top": 72,
+      "bottom": 128,
+      "broken": false
+    }
+  ],
+  "lifts": [],
+  "markers": [
+    {
+      "kind": "player",
+      "x": 40,
+      "y": 344
+    },
+    {
+      "kind": "goal",
+      "x": 320,
+      "y": 72
+    },
+    {
+      "kind": "boss",
+      "x": 48,
+      "y": 112
+    },
+    {
+      "kind": "hammer",
+      "x": 240,
+      "y": 264
+    },
+    {
+      "kind": "hammer",
+      "x": 440,
+      "y": 144
+    },
+    {
+      "kind": "pickup",
+      "x": 500,
+      "y": 240
+    },
+    {
+      "kind": "pickup",
+      "x": 160,
+      "y": 336
+    }
+  ]
+}

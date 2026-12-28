@@ -1,0 +1,228 @@
+{
+  "format": 1,
+  "title": "FURNACE FLOOR",
+  "author": "Girder Panic",
+  "tuning": {
+    "barrel_interval": 3.0,
+    "barrel_speed": 84,
+    "ladder_chance": 0.3,
+    "bonus": 6000
+  },
+  "girders": [
+    [
+      0,
+      344,
+      640,
+      344
+    ],
+    [
+      32,
+      288,
+      176,
+      288
+    ],
+    [
+      240,
+      288,
+      608,
+      288
+    ],
+    [
+      64,
+      232,
+      176,
+      232
+    ],
+    [
+      240,
+      232,
+      400,
+      232
+    ],
+    [
+      464,
+      232,
+      576,
+      232
+    ],
+    [
+      96,
+      176,
+      400,
+      176
+    ],
+    [
+      464,
+      176,
+      544,
+      176
+    ],
+    [
+      128,
+      120,
+      512,
+      120
+    ],
+    [
+      264,
+      72,
+      376,
+      72
+    ]
+  ],
+  "ladders": [
+    {
+      "x": 56,
+      "top": 288,
+      "bottom": 344,
+      "broken": false
+    },
+    {
+      "x": 320,
+      "top": 288,
+      "bottom": 344,
+      "broken": true
+    },
+    {
+      "x": 584,
+      "top": 288,
+      "bottom": 344,
+      "broken": false
+    },
+    {
+      "x": 88,
+      "top": 232,
+      "bottom": 288,
+      "broken": false
+    },
+    {
+      "x": 272,
+      "top": 232,
+      "bottom": 288,
+      "broken": false
+    },
+    {
+      "x": 392,
+      "top": 232,
+      "bottom": 288,
+      "broken": true
+    },
+    {
+      "x": 552,
+      "top": 232,
+      "bottom": 288,
+      "broken": false
+    },
+    {
+      "x": 120,
+      "top": 176,
+      "bottom": 232,
+      "broken": false
+    },
+    {
+      "x": 248,
+      "top": 176,
+      "bottom": 232,
+      "broken": true
+    },
+    {
+      "x": 384,
+      "top": 176,
+      "bottom": 232,
+      "broken": false
+    },
+    {
+      "x": 520,
+      "top": 176,
+      "bottom": 232,
+      "broken": false
+    },
+    {
+      "x": 152,
+      "top": 120,
+      "bottom": 176,
+      "broken": false
+    },
+    {
+      "x": 488,
+      "top": 120,
+      "bottom": 176,
+      "broken": false
+    },
+    {
+      "x": 280,
+      "top": 72,
+      "bottom": 120,
+      "broken": false
+    }
+  ],
+  "lifts": [
+    {
+      "x": 208,
+      "top": 232,
+      "bottom": 344
+    },
+    {
+      "x": 432,
+      "top": 176,
+      "bottom": 288
+    }
+  ],
+  "markers": [
+    {
+      "kind": "player",
+      "x": 320,
+      "y": 344
+    },
+    {
+      "kind": "goal",
+      "x": 344,
+      "y": 72
+    },
+    {
+      "kind": "boss",
+      "x": 440,
+      "y": 120
+    },
+    {
+      "kind": "hammer",
+      "x": 160,
+      "y": 264
+    },
+    {
+      "kind": "hammer",
+      "x": 480,
+      "y": 208
+    },
+    {
+      "kind": "pickup",
+      "x": 72,
+      "y": 344
+    },
+    {
+      "kind": "pickup",
+      "x": 592,
+      "y": 288
+    },
+    {
+      "kind": "pickup",
+      "x": 320,
+      "y": 232
+    },
+    {
+      "kind": "fireball",
+      "x": 480,
+      "y": 344
+    },
+    {
+      "kind": "fireball",
+      "x": 160,
+      "y": 232
+    },
+    {
+      "kind": "fireball",
+      "x": 504,
+      "y": 176
+    }
+  ]
+}

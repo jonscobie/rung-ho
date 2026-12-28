@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "title": "LAST RUNGS",
+  "author": "Girder Panic",
+  "tuning": {
+    "barrel_interval": 1.9,
+    "barrel_speed": 115,
+    "ladder_chance": 0.45,
+    "bonus": 9000
+  },
+  "girders": [
+    [
+      0,
+      344,
+      640,
+      344
+    ],
+    [
+      0,
+      288,
+      592,
+      304
+    ],
+    [
+      48,
+      248,
+      640,
+      232
+    ],
+    [
+      0,
+      176,
+      592,
+      192
+    ],
+    [
+      48,
+      136,
+      640,
+      120
+    ],
+    [
+      240,
+      72,
+      400,
+      72
+    ]
+  ],
+  "ladders": [
+    {
+      "x": 40,
+      "top": 288,
+      "bottom": 344,
+      "broken": false
+    },
+    {
+      "x": 320,
+      "top": 296,
+      "bottom": 344,
+      "broken": true
+    },
+    {
+      "x": 480,
+      "top": 304,
+      "bottom": 344,
+      "broken": true
+    },
+    {
+      "x": 560,
+      "top": 232,
+      "bottom": 304,
+      "broken": false
+    },
+    {
+      "x": 200,
+      "top": 240,
+      "bottom": 296,
+      "broken": true
+    },
+    {
+      "x": 376,
+      "top": 240,
+      "bottom": 296,
+      "broken": true
+    },
+    {
+      "x": 72,
+      "top": 176,
+      "bottom": 248,
+      "broken": false
+    },
+    {
+      "x": 280,
+      "top": 184,
+      "bottom": 240,
+      "broken": true
+    },
+    {
+      "x": 440,
+      "top": 184,
+      "bottom": 240,
+      "broken": true
+    },
+    {
+      "x": 520,
+      "top": 120,
+      "bottom": 192,
+      "broken": false
+    },
+    {
+      "x": 160,
+      "top": 136,
+      "bottom": 184,
+      "broken": true
+    },
+    {
+      "x": 360,
+      "top": 128,
+      "bottom": 184,
+      "broken": true
+    },
+    {
+      "x": 264,
+      "top": 72,
+      "bottom": 128,
+      "broken": false
+    }
+  ],
+  "lifts": [],
+  "markers": [
+    {
+      "kind": "player",
+      "x": 608,
+      "y": 344
+    },
+    {
+      "kind": "goal",
+      "x": 376,
+      "y": 72
+    },
+    {
+      "kind": "boss",
+      "x": 592,
+      "y": 120
+    },
+    {
+      "kind": "hammer",
+      "x": 160,
+      "y": 272
+    },
+    {
+      "kind": "hammer",
+      "x": 240,
+      "y": 160
+    },
+    {
+      "kind": "pickup",
+      "x": 16,
+      "y": 344
+    },
+    {
+      "kind": "pickup",
+      "x": 616,
+      "y": 232
+    },
+    {
+      "kind": "pickup",
+      "x": 24,
+      "y": 176
+    },
+    {
+      "kind": "fireball",
+      "x": 320,
+      "y": 344
+    },
+    {
+      "kind": "fireball",
+      "x": 400,
+      "y": 296
+    },
+    {
+      "kind": "fireball",
+      "x": 320,
+      "y": 240
+    },
+    {
+      "kind": "fireball",
+      "x": 360,
+      "y": 184
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "format": 1,
+  "title": "PYRAMID WORKS",
+  "author": "Girder Panic",
+  "tuning": {
+    "barrel_interval": 2.3,
+    "barrel_speed": 100,
+    "ladder_chance": 0.4,
+    "bonus": 8000
+  },
+  "girders": [
+    [
+      0,
+      344,
+      640,
+      344
+    ],
+    [
+      40,
+      304,
+      320,
+      288
+    ],
+    [
+      320,
+      288,
+      600,
+      304
+    ],
+    [
+      0,
+      224,
+      296,
+      248
+    ],
+    [
+      344,
+      248,
+      640,
+      224
+    ],
+    [
+      40,
+      184,
+      320,
+      168
+    ],
+    [
+      320,
+      168,
+      600,
+      184
+    ],
+    [
+      96,
+      112,
+      544,
+      112
+    ],
+    [
+      136,
+      64,
+      256,
+      64
+    ]
+  ],
+  "ladders": [
+    {
+      "x": 80,
+      "top": 304,
+      "bottom": 344,
+      "broken": false
+    },
+    {
+      "x": 560,
+      "top": 304,
+      "bottom": 344,
+      "broken": false
+    },
+    {
+      "x": 240,
+      "top": 296,
+      "bottom": 344,
+      "broken": true
+    },
+    {
+      "x": 400,
+      "top": 296,
+      "bottom": 344,
+      "broken": true
+    },
+    {
+      "x": 200,
+      "top": 240,
+      "bottom": 296,
+      "broken": false
+    },
+    {
+      "x": 440,
+      "top": 240,
+      "bottom": 296,
+      "broken": false
+    },
+    {
+      "x": 72,
+      "top": 184,
+      "bottom": 232,
+      "broken": false
+    },
+    {
+      "x": 568,
+      "top": 184,
+      "bottom": 232,
+      "broken": false
+    },
+    {
+      "x": 232,
+      "top": 176,
+      "bottom": 240,
+      "broken": true
+    },
+    {
+      "x": 408,
+      "top": 176,
+      "bottom": 240,
+      "broken": true
+    },
+    {
+      "x": 240,
+      "top": 112,
+      "bottom": 176,
+      "broken": false
+    },
+    {
+      "x": 504,
+      "top": 112,
+      "bottom": 176,
+      "broken": false
+    },
+    {
+      "x": 160,
+      "top": 64,
+      "bottom": 112,
+      "broken": false
+    }
+  ],
+  "lifts": [],
+  "markers": [
+    {
+      "kind": "player",
+      "x": 320,
+      "y": 344
+    },
+    {
+      "kind": "goal",
+      "x": 224,
+      "y": 64
+    },
+    {
+      "kind": "boss",
+      "x": 400,
+      "y": 112
+    },
+    {
+      "kind": "hammer",
+      "x": 360,
+      "y": 264
+    },
+    {
+      "kind": "hammer",
+      "x": 160,
+      "y": 152
+    },
+    {
+      "kind": "pickup",
+      "x": 16,
+      "y": 224
+    },
+    {
+      "kind": "pickup",
+      "x": 624,
+      "y": 224
+    },
+    {
+      "kind": "pickup",
+      "x": 320,
+      "y": 168
+    },
+    {
+      "kind": "fireball",
+      "x": 40,
+      "y": 344
+    },
+    {
+      "kind": "fireball",
+      "x": 480,
+      "y": 232
+    },
+    {
+      "kind": "fireball",
+      "x": 480,
+      "y": 176
+    }
+  ]
+}

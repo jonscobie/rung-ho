@@ -1,0 +1,186 @@
+{
+  "format": 1,
+  "title": "TWIN SHAFTS",
+  "author": "Girder Panic",
+  "tuning": {
+    "barrel_interval": 2.5,
+    "barrel_speed": 96,
+    "ladder_chance": 0.35,
+    "bonus": 7500
+  },
+  "girders": [
+    [
+      0,
+      344,
+      640,
+      344
+    ],
+    [
+      160,
+      288,
+      480,
+      288
+    ],
+    [
+      160,
+      232,
+      480,
+      232
+    ],
+    [
+      160,
+      176,
+      480,
+      176
+    ],
+    [
+      160,
+      120,
+      480,
+      120
+    ],
+    [
+      240,
+      72,
+      400,
+      72
+    ],
+    [
+      0,
+      232,
+      96,
+      232
+    ],
+    [
+      544,
+      232,
+      640,
+      232
+    ],
+    [
+      0,
+      176,
+      96,
+      176
+    ],
+    [
+      544,
+      176,
+      640,
+      176
+    ]
+  ],
+  "ladders": [
+    {
+      "x": 440,
+      "top": 288,
+      "bottom": 344,
+      "broken": false
+    },
+    {
+      "x": 320,
+      "top": 288,
+      "bottom": 344,
+      "broken": true
+    },
+    {
+      "x": 200,
+      "top": 232,
+      "bottom": 288,
+      "broken": false
+    },
+    {
+      "x": 440,
+      "top": 176,
+      "bottom": 232,
+      "broken": false
+    },
+    {
+      "x": 320,
+      "top": 176,
+      "bottom": 232,
+      "broken": true
+    },
+    {
+      "x": 200,
+      "top": 120,
+      "bottom": 176,
+      "broken": false
+    },
+    {
+      "x": 264,
+      "top": 72,
+      "bottom": 120,
+      "broken": false
+    }
+  ],
+  "lifts": [
+    {
+      "x": 128,
+      "top": 176,
+      "bottom": 344
+    },
+    {
+      "x": 512,
+      "top": 120,
+      "bottom": 344
+    }
+  ],
+  "markers": [
+    {
+      "kind": "player",
+      "x": 240,
+      "y": 344
+    },
+    {
+      "kind": "goal",
+      "x": 360,
+      "y": 72
+    },
+    {
+      "kind": "boss",
+      "x": 448,
+      "y": 120
+    },
+    {
+      "kind": "hammer",
+      "x": 368,
+      "y": 264
+    },
+    {
+      "kind": "hammer",
+      "x": 600,
+      "y": 208
+    },
+    {
+      "kind": "pickup",
+      "x": 32,
+      "y": 232
+    },
+    {
+      "kind": "pickup",
+      "x": 32,
+      "y": 176
+    },
+    {
+      "kind": "pickup",
+      "x": 608,
+      "y": 176
+    },
+    {
+      "kind": "fireball",
+      "x": 360,
+      "y": 232
+    },
+    {
+      "kind": "fireball",
+      "x": 320,
+      "y": 176
+    },
+    {
+      "kind": "fireball",
+      "x": 600,
+      "y": 344
+    }
+  ]
+}

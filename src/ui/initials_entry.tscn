@@ -29,5 +29,5 @@ horizontal_alignment = 1
 theme_override_font_sizes/font_size = 16
 
 [node name="Hint" type="Label" parent="Panel/Rows"]
-text = "TYPE YOUR INITIALS, THEN ENTER"
+text = "TYPE YOUR INITIALS\nENTER: SAVE   ESC: SKIP"
 horizontal_alignment = 1

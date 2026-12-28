@@ -47,6 +47,7 @@ func _ready() -> void:
 	_timer.timeout.connect(_on_phase_timeout)
 	_pause_menu.quit_requested.connect(_exit)
 	_initials.submitted.connect(_on_initials_submitted)
+	_initials.closed.connect(_exit)
 	_hud.show_lives(session.lives)
 	_on_score_changed(0)
 	_start_level()

@@ -1,6 +1,7 @@
 class_name InitialsEntry
 extends MenuPanel
 ## Asks for initials, using the keyboard or up and down on a gamepad.
+## Emits closed instead of submitted if the player cancels.
 
 signal submitted(initials: String)
 

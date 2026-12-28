@@ -76,3 +76,41 @@ func test_pause_stops_the_world() -> void:
 	assert_true(menu.visible)
 	menu.close()
 	assert_false(get_tree().paused)
+
+
+func test_escape_at_the_initials_leaves_without_saving_a_score() -> void:
+	var exits: Array[int] = []
+	var group_id := "escape-test"
+	_screen.configure_group(_main_game(), group_id)
+	_screen._on_exit = func() -> void: exits.append(1)
+	add_child_autofree(_screen)
+	_screen.session.score.add(5000)
+	_screen._finish_game()
+	var initials: InitialsEntry = _screen.get_node("%InitialsEntry")
+	assert_true(initials.visible)
+	var event := InputEventKey.new()
+	event.keycode = KEY_ESCAPE
+	event.physical_keycode = KEY_ESCAPE
+	event.pressed = true
+	get_tree().root.push_input(event)
+	assert_false(initials.visible)
+	assert_eq(exits.size(), 1)
+	assert_eq(Scores.table_for(group_id).top_score(), 0)
+	Scores.forget(group_id)
+
+
+func test_submitting_initials_saves_the_score_and_leaves_once() -> void:
+	var exits: Array[int] = []
+	var group_id := "submit-test"
+	_screen.configure_group(_main_game(), group_id)
+	_screen._on_exit = func() -> void: exits.append(1)
+	add_child_autofree(_screen)
+	_screen.session.score.add(5000)
+	_screen._finish_game()
+	var event := InputEventAction.new()
+	event.action = &"ui_accept"
+	event.pressed = true
+	get_tree().root.push_input(event)
+	assert_eq(exits.size(), 1)
+	assert_eq(Scores.table_for(group_id).top_score(), 5000)
+	Scores.forget(group_id)

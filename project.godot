@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Rung Ho!"
 config/description="A barrel-dodging arcade platformer with a built-in level editor."
-config/version="0.1.0"
+config/version="0.1.1"
 run/main_scene="res://src/ui/title_screen.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="rung-ho"

@@ -14,6 +14,7 @@ var world: LevelWorld
 
 var _levels: Array[LevelData] = []
 var _is_campaign := false
+var _group_id := LevelGroup.DEFAULT_ID
 var _on_exit := Callable()
 var _bonus: BonusTimer
 
@@ -25,16 +26,11 @@ var _bonus: BonusTimer
 @onready var _initials: InitialsEntry = %InitialsEntry
 
 
-## Plays the built-in levels in order, looping with rising difficulty.
-func configure_campaign() -> void:
+## Plays a group's levels in order, looping with rising difficulty.
+func configure_group(levels: Array[LevelData], group_id: String) -> void:
 	_is_campaign = true
-	var library := LevelLibrary.new()
-	for path in library.built_in_paths():
-		var result := library.load_level(path)
-		if result.is_ok():
-			_levels.append(result.level)
-		else:
-			push_error("Built-in level %s: %s" % [path, result.error])
+	_levels = levels
+	_group_id = group_id
 
 
 ## Plays one level until it is completed or abandoned, then calls on_exit.
@@ -143,7 +139,7 @@ func _on_player_died() -> void:
 
 
 func _finish_game() -> void:
-	if _is_campaign and Scores.table.qualifies(session.score.score):
+	if _is_campaign and Scores.table_for(_group_id).qualifies(session.score.score):
 		_message.hide()
 		_initials.open(session.score.score)
 	else:
@@ -151,12 +147,12 @@ func _finish_game() -> void:
 
 
 func _on_initials_submitted(initials: String) -> void:
-	Scores.submit(initials, session.score.score, session.level_number())
+	Scores.submit(_group_id, initials, session.score.score, session.level_number())
 	_exit()
 
 
 func _on_score_changed(score: int) -> void:
-	_hud.show_score(score, Scores.table.top_score())
+	_hud.show_score(score, Scores.table_for(_group_id).top_score())
 
 
 func _on_hammer_changed(hammer_phase: HammerState.Phase) -> void:

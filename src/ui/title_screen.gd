@@ -3,6 +3,9 @@ extends Control
 ## The main menu.
 
 @onready var _play: Button = %Play
+@onready var _top: Label = %Top
+@onready var _group_button: Button = %Group
+@onready var _groups: GroupsPanel = %GroupsPanel
 @onready var _custom: Button = %Custom
 @onready var _editor: Button = %Editor
 @onready var _picker: LevelPicker = %LevelPicker
@@ -17,11 +20,12 @@ func _ready() -> void:
 	var project_name: String = ProjectSettings.get_setting("application/config/name")
 	var title: Label = %Title
 	title.text = project_name
-	var top: Label = %Top
-	top.text = "TOP SCORE %06d" % Scores.table.top_score()
 	var version: Label = %Version
 	version.text = "V%s" % ProjectSettings.get_setting("application/config/version")
-	_connect_button(_play, SceneRouter.play_campaign)
+	_connect_button(_play, _play_group)
+	_connect_button(_group_button, _groups.open)
+	_groups.group_selected.connect(_show_group)
+	_show_group()
 	_connect_button(_custom, _picker.open)
 	_connect_button(_editor, SceneRouter.show_editor)
 	_picker.level_chosen.connect(_on_level_chosen)
@@ -39,3 +43,14 @@ func _connect_button(button: Button, action: Callable) -> void:
 
 func _on_level_chosen(level: LevelData, _path: String) -> void:
 	SceneRouter.play_level(level, SceneRouter.show_title)
+
+
+func _show_group() -> void:
+	var group := Groups.selected()
+	_group_button.text = "GROUP: %s" % group.title
+	_top.text = "TOP SCORE %06d" % Scores.table_for(group.id).top_score()
+
+
+func _play_group() -> void:
+	if not SceneRouter.play_group():
+		_top.text = "THIS GROUP HAS NO LEVELS THAT CAN BE PLAYED"

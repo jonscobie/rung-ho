@@ -71,6 +71,10 @@ func is_airborne() -> bool:
 	return state == State.AIR
 
 
+func is_standing() -> bool:
+	return state in [State.GROUND, State.HAMMER] and is_on_floor()
+
+
 func die() -> void:
 	if state == State.DYING:
 		return

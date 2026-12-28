@@ -28,11 +28,21 @@
 [ext_resource type="Texture2D" path="res://assets/generated/poof.png" id="t_poof"]
 [ext_resource type="Texture2D" path="res://assets/generated/girder.png" id="t_girder"]
 [ext_resource type="Texture2D" path="res://assets/generated/lift.png" id="t_lift"]
+[ext_resource type="Texture2D" path="res://assets/generated/belt.png" id="t_belt"]
+[ext_resource type="Texture2D" path="res://assets/generated/belt_left.png" id="t_belt_left"]
+[ext_resource type="Texture2D" path="res://assets/generated/crumbling.png" id="t_crumbling"]
+[ext_resource type="Texture2D" path="res://assets/generated/icon_select.png" id="t_icon_select"]
+[ext_resource type="Texture2D" path="res://assets/generated/icon_erase.png" id="t_icon_erase"]
+[ext_resource type="Texture2D" path="res://assets/generated/icon_ladder.png" id="t_icon_ladder"]
+[ext_resource type="Texture2D" path="res://assets/generated/icon_broken.png" id="t_icon_broken"]
+[ext_resource type="Texture2D" path="res://assets/generated/icon_moving.png" id="t_icon_moving"]
 [ext_resource type="Texture2D" path="res://assets/generated/ladder.png" id="t_ladder"]
+[ext_resource type="Texture2D" path="res://assets/generated/ladder_moving.png" id="t_ladder_moving"]
 [ext_resource type="AudioStream" path="res://assets/generated/jump.wav" id="s_jump"]
 [ext_resource type="AudioStream" path="res://assets/generated/score.wav" id="s_score"]
 [ext_resource type="AudioStream" path="res://assets/generated/pickup.wav" id="s_pickup"]
 [ext_resource type="AudioStream" path="res://assets/generated/smash.wav" id="s_smash"]
+[ext_resource type="AudioStream" path="res://assets/generated/crumble.wav" id="s_crumble"]
 [ext_resource type="AudioStream" path="res://assets/generated/throw.wav" id="s_throw"]
 [ext_resource type="AudioStream" path="res://assets/generated/die.wav" id="s_die"]
 [ext_resource type="AudioStream" path="res://assets/generated/win.wav" id="s_win"]
@@ -199,9 +209,63 @@ texture = ExtResource("t_lift")
 frame_count = 1
 frames_per_second = 8.0
 
+[sub_resource type="Resource" id="a_belt"]
+script = ExtResource("strip")
+texture = ExtResource("t_belt")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_belt_left"]
+script = ExtResource("strip")
+texture = ExtResource("t_belt_left")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_crumbling"]
+script = ExtResource("strip")
+texture = ExtResource("t_crumbling")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_icon_select"]
+script = ExtResource("strip")
+texture = ExtResource("t_icon_select")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_icon_erase"]
+script = ExtResource("strip")
+texture = ExtResource("t_icon_erase")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_icon_ladder"]
+script = ExtResource("strip")
+texture = ExtResource("t_icon_ladder")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_icon_broken"]
+script = ExtResource("strip")
+texture = ExtResource("t_icon_broken")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_icon_moving"]
+script = ExtResource("strip")
+texture = ExtResource("t_icon_moving")
+frame_count = 1
+frames_per_second = 8.0
+
 [sub_resource type="Resource" id="a_ladder"]
 script = ExtResource("strip")
 texture = ExtResource("t_ladder")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_ladder_moving"]
+script = ExtResource("strip")
+texture = ExtResource("t_ladder_moving")
 frame_count = 1
 frames_per_second = 8.0
 
@@ -234,13 +298,23 @@ strips = Dictionary[StringName, ExtResource("strip")]({
 &"poof": SubResource("a_poof"),
 &"girder": SubResource("a_girder"),
 &"lift": SubResource("a_lift"),
-&"ladder": SubResource("a_ladder")
+&"belt": SubResource("a_belt"),
+&"belt_left": SubResource("a_belt_left"),
+&"crumbling": SubResource("a_crumbling"),
+&"icon_select": SubResource("a_icon_select"),
+&"icon_erase": SubResource("a_icon_erase"),
+&"icon_ladder": SubResource("a_icon_ladder"),
+&"icon_broken": SubResource("a_icon_broken"),
+&"icon_moving": SubResource("a_icon_moving"),
+&"ladder": SubResource("a_ladder"),
+&"ladder_moving": SubResource("a_ladder_moving")
 })
 sounds = Dictionary[StringName, AudioStream]({
 &"jump": ExtResource("s_jump"),
 &"score": ExtResource("s_score"),
 &"pickup": ExtResource("s_pickup"),
 &"smash": ExtResource("s_smash"),
+&"crumble": ExtResource("s_crumble"),
 &"throw": ExtResource("s_throw"),
 &"die": ExtResource("s_die"),
 &"win": ExtResource("s_win"),

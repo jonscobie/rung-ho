@@ -72,21 +72,21 @@ func end_change() -> void:
 	changed.emit()
 
 
-func add_girder(from: Vector2i, to: Vector2i) -> bool:
+func add_girder(from: Vector2i, to: Vector2i, surface := GirderData.Surface.NORMAL) -> bool:
 	if from.x == to.x or level.girders.size() >= LevelSerializer.MAX_GIRDERS:
 		return false
 	begin_change()
-	level.girders.append(GirderData.new(from, to))
+	level.girders.append(GirderData.new(from, to, surface))
 	selected = ElementRef.new(ElementRef.Type.GIRDER, level.girders.size() - 1)
 	end_change()
 	return true
 
 
-func add_ladder(x: int, y1: int, y2: int, broken: bool) -> bool:
+func add_ladder(x: int, y1: int, y2: int, broken := false, moving := false) -> bool:
 	if y1 == y2 or level.ladders.size() >= LevelSerializer.MAX_LADDERS:
 		return false
 	begin_change()
-	level.ladders.append(LadderData.new(x, y1, y2, broken))
+	level.ladders.append(LadderData.new(x, y1, y2, broken, moving))
 	selected = ElementRef.new(ElementRef.Type.LADDER, level.ladders.size() - 1)
 	end_change()
 	return true
@@ -137,11 +137,14 @@ func set_ends(element: ElementRef, from: Vector2i, to: Vector2i) -> void:
 	match element.type:
 		ElementRef.Type.GIRDER:
 			if from.x != to.x:
-				level.girders[element.index] = GirderData.new(from, to)
+				var surface := level.girders[element.index].surface
+				level.girders[element.index] = GirderData.new(from, to, surface)
 		ElementRef.Type.LADDER:
 			if from.y != to.y:
-				var broken := level.ladders[element.index].broken
-				level.ladders[element.index] = LadderData.new(from.x, from.y, to.y, broken)
+				var old := level.ladders[element.index]
+				level.ladders[element.index] = LadderData.new(
+					from.x, from.y, to.y, old.broken, old.moving
+				)
 		ElementRef.Type.LIFT:
 			if from.y != to.y:
 				level.lifts[element.index] = LiftData.new(from.x, from.y, to.y)

@@ -86,7 +86,7 @@ mouse_filter = 2
 [node name="LevelPicker" parent="." instance=ExtResource("3")]
 unique_name_in_owner = true
 visible = false
-include_built_in = true
+for_editing = true
 
 [node name="DetailsPanel" parent="." instance=ExtResource("4")]
 unique_name_in_owner = true

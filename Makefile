@@ -8,8 +8,8 @@ SOURCES := src test
 BINARY := build/linux/girder-panic.x86_64
 
 .DEFAULT_GOAL := help
-.PHONY: help setup run edit assets import format lint test test-unit test-integration check \
-	export-linux clean
+.PHONY: help setup run edit assets import format lint test test-unit test-integration test-levels check \
+	export-linux package clean
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -44,13 +44,19 @@ test-unit: import ## Run unit tests
 test-integration: import ## Run headless gameplay tests
 	tools/run_tests.sh integration $(GUT_ARGS)
 
-test: test-unit test-integration ## Run all tests
+test-levels: import ## Play through and check every built-in level
+	tools/run_tests.sh levels $(GUT_ARGS)
+
+test: test-unit test-integration test-levels ## Run all tests
 
 check: lint test ## Everything CI checks
 
 export-linux: import ## Build the Linux release binary
 	mkdir -p $(dir $(BINARY))
 	$(GODOT) --headless --path . --export-release "Linux" $(BINARY)
+
+package: export-linux ## Build the .deb and .rpm into build/packages/
+	tools/package_linux.sh
 
 clean: ## Remove build output and the import cache
 	rm -rf build .godot

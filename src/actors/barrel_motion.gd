@@ -75,10 +75,15 @@ func _fall(delta: float) -> void:
 
 
 func _roll(delta: float) -> void:
+	if not _geometry.is_solid(_girder):
+		_fall_speed = 0.0
+		mode = Mode.FALL
+		return
+	var belt := _geometry.girders[_girder].belt_velocity()
 	var from_x := position.x
-	var to_x := from_x + direction * _tuning.barrel_speed * delta
+	var to_x := from_x + (direction * _tuning.barrel_speed + belt) * delta
 	for ladder in _geometry.ladders:
-		if ladder.upper != _girder or ladder.lower == LadderSpan.NONE:
+		if ladder.upper != _girder or ladder.lower == LadderSpan.NONE or not ladder.reaches_top():
 			continue
 		var is_crossed := (
 			(ladder.x - from_x) * direction > 0.0 and (to_x - ladder.x) * direction >= 0.0
@@ -119,6 +124,8 @@ func _start_rolling(girder: int) -> void:
 	var downhill := _geometry.girders[girder].downhill()
 	if downhill != 0:
 		direction = downhill
+	elif _geometry.girders[girder].belt_velocity() != 0.0:
+		direction = signi(roundi(_geometry.girders[girder].belt_velocity()))
 	elif _has_rolled:
 		direction = -direction
 	_has_rolled = true

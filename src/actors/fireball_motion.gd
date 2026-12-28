@@ -49,14 +49,19 @@ func _walk(delta: float) -> void:
 	var low := maxf(girder.start.x, 0.0) + EDGE_MARGIN
 	var high := minf(girder.end.x, LevelData.SCREEN.x) - EDGE_MARGIN
 	var from_x := position.x
-	var to_x := from_x + direction * SPEED * delta
+	var to_x := from_x + (direction * SPEED + girder.belt_velocity()) * delta
 	if to_x < low:
 		direction = 1
 	elif to_x > high:
 		direction = -1
 	to_x = clampf(to_x, minf(low, high), maxf(low, high))
 	for ladder in _geometry.ladders:
-		if ladder.broken or not ladder.connects() or not _girder in [ladder.upper, ladder.lower]:
+		if (
+			ladder.broken
+			or not ladder.reaches_top()
+			or not ladder.connects()
+			or not _girder in [ladder.upper, ladder.lower]
+		):
 			continue
 		var is_crossed := (ladder.x - from_x) * (ladder.x - to_x) <= 0.0 and ladder.x != from_x
 		if is_crossed and _random.randf() < LADDER_CHANCE:

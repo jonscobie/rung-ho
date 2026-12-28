@@ -268,3 +268,29 @@ func _run_and_jump(player: Player, from_x: float) -> void:
 	Input.action_release(&"jump")
 	while player.is_airborne():
 		await get_tree().physics_frame
+
+
+func test_belt_carries_a_standing_player() -> void:
+	var level := TestLevels.two_floors()
+	level.girders[0].surface = GirderData.Surface.BELT_RIGHT
+	var player := _start(level)
+	await wait_physics_frames(10)
+	var from := player.position.x
+	for _i in 60:
+		await get_tree().physics_frame
+	assert_almost_eq(player.position.x - from, GirderData.BELT_SPEED, 2.0)
+	assert_eq(player.state, Player.State.GROUND)
+
+
+func test_crumbling_girder_drops_the_player() -> void:
+	var level := TestLevels.two_floors()
+	level.girders.append(
+		GirderData.new(Vector2i(80, 312), Vector2i(120, 312), GirderData.Surface.CRUMBLING)
+	)
+	level.markers[0].position.y = 312
+	var player := _start(level)
+	await wait_physics_frames(10)
+	assert_almost_eq(player.position.y, 312.0, 1.5)
+	await wait_physics_frames(90)
+	assert_almost_eq(player.position.y, FLOOR, 1.5)
+	assert_eq(player.state, Player.State.GROUND)

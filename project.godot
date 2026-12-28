@@ -24,6 +24,7 @@ Pointer="*res://src/services/pointer.gd"
 InputBindings="*res://src/services/input_bindings.gd"
 Sfx="*res://src/services/sfx.gd"
 Scores="*res://src/services/scores.gd"
+Groups="*res://src/services/groups.gd"
 SceneRouter="*res://src/services/scene_router.gd"
 
 [debug]

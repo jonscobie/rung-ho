@@ -15,6 +15,8 @@ var player: Player
 
 var _level: LevelData
 var _geometry: LevelGeometry
+var _dynamics: LevelDynamics
+var _girder_bodies: Array[StaticBody2D] = []
 var _random := RandomNumberGenerator.new()
 var _jumps := JumpTracker.new()
 var _is_finished := false
@@ -24,14 +26,19 @@ var _is_finished := false
 func configure(level: LevelData, random_seed: int) -> void:
 	_level = level
 	_geometry = LevelGeometry.new(level)
+	_dynamics = LevelDynamics.new(_geometry)
+	_dynamics.girder_changed.connect(_on_girder_changed)
 	_random.seed = random_seed
 
 
 func _ready() -> void:
 	var canvas := LevelCanvas.new()
 	canvas.level = _level
+	canvas.animate(_geometry, _dynamics)
 	add_child(canvas)
-	add_child(LevelBuilder.build_girders(_level))
+	_girder_bodies = LevelBuilder.build_girders(_level)
+	for body in _girder_bodies:
+		add_child(body)
 	for lift in LevelBuilder.build_lifts(_level):
 		add_child(lift)
 	for item in LevelBuilder.build_items(_level, _geometry):
@@ -50,7 +57,10 @@ func _ready() -> void:
 	add_child(player)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	_dynamics.step(delta)
+	if player.is_standing():
+		_dynamics.stand_at(player.position)
 	if not player.is_airborne():
 		return
 	for hazard in hazards():
@@ -96,6 +106,12 @@ func _freeze_hazards() -> void:
 	for child in get_children():
 		if child is Hazard or child is Boss:
 			child.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+func _on_girder_changed(index: int, is_solid: bool) -> void:
+	_girder_bodies[index].collision_layer = 1 if is_solid else 0
+	if not is_solid:
+		Sfx.play(&"crumble")
 
 
 func _on_barrel_thrown(from: Vector2, direction: int) -> void:

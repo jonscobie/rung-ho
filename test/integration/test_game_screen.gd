@@ -14,6 +14,10 @@ func after_each() -> void:
 	Sfx.stop_music()
 
 
+func _main_game() -> Array[LevelData]:
+	return Groups.library.playable_levels(Groups.library.default_group())
+
+
 func _wait_for(phase: GameScreen.Phase) -> void:
 	for _i in 600:
 		if _screen.phase == phase:
@@ -23,7 +27,7 @@ func _wait_for(phase: GameScreen.Phase) -> void:
 
 
 func test_campaign_loses_lives_until_game_over() -> void:
-	_screen.configure_campaign()
+	_screen.configure_group(_main_game(), LevelGroup.DEFAULT_ID)
 	add_child_autofree(_screen)
 	assert_eq(_screen.phase, GameScreen.Phase.READY)
 	for remaining: int in [2, 1, 0]:
@@ -35,7 +39,7 @@ func test_campaign_loses_lives_until_game_over() -> void:
 
 
 func test_completing_a_level_awards_the_bonus_and_advances() -> void:
-	_screen.configure_campaign()
+	_screen.configure_group(_main_game(), LevelGroup.DEFAULT_ID)
 	add_child_autofree(_screen)
 	await _wait_for(GameScreen.Phase.PLAYING)
 	_screen.world.goal_reached.emit()
@@ -60,7 +64,7 @@ func test_single_level_has_unlimited_attempts_then_returns() -> void:
 
 
 func test_pause_stops_the_world() -> void:
-	_screen.configure_campaign()
+	_screen.configure_group(_main_game(), LevelGroup.DEFAULT_ID)
 	add_child_autofree(_screen)
 	await _wait_for(GameScreen.Phase.PLAYING)
 	var event := InputEventAction.new()

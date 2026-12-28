@@ -3,6 +3,16 @@ extends Control
 ## The level editor screen: connects the toolbar, tools, dialogs and document.
 
 const ICON_SIZE := 18
+## Hint and icon for each tool that draws a line, in toolbar order.
+const LINE_TOOLS: Dictionary[LineTool.Shape, Array] = {
+	LineTool.Shape.GIRDER: ["Girder: drag", &"girder"],
+	LineTool.Shape.BELT: ["Conveyor belt: drag in the direction it runs", &"belt"],
+	LineTool.Shape.CRUMBLING: ["Crumbling girder: drag", &"crumbling"],
+	LineTool.Shape.LADDER: ["Ladder: drag", &"icon_ladder"],
+	LineTool.Shape.BROKEN_LADDER: ["Broken ladder: drag", &"icon_broken"],
+	LineTool.Shape.MOVING_LADDER: ["Moving ladder: drag", &"icon_moving"],
+	LineTool.Shape.LIFT: ["Lift: drag its travel", &"lift"],
+}
 
 var document := EditorDocument.new()
 var library := LevelLibrary.new()
@@ -93,32 +103,28 @@ func _use_document(value: EditorDocument) -> void:
 func _build_tools() -> void:
 	for child in _tools.get_children():
 		child.queue_free()
-	_add_tool("SEL", "Select, move and stretch", null, SelectTool.new(document))
-	_add_tool("", "Girder: drag", &"girder", LineTool.new(document, LineTool.Shape.GIRDER))
-	_add_tool("", "Ladder: drag", &"ladder", LineTool.new(document, LineTool.Shape.LADDER))
-	_add_tool(
-		"BRK", "Broken ladder: drag", null, LineTool.new(document, LineTool.Shape.BROKEN_LADDER)
-	)
-	_add_tool("", "Lift: drag its travel", &"lift", LineTool.new(document, LineTool.Shape.LIFT))
+	_add_tool("Select, move and stretch", &"icon_select", SelectTool.new(document))
+	for shape: LineTool.Shape in LINE_TOOLS:
+		var row: Array = LINE_TOOLS[shape]
+		var line_hint: String = row[0]
+		var icon: StringName = row[1]
+		_add_tool(line_hint, icon, LineTool.new(document, shape))
 	for kind: MarkerData.Kind in MarkerData.Kind.values():
 		var hint := MarkerData.NAMES[kind].capitalize()
-		_add_tool("", hint, EditorGeometry.MARKER_STRIPS[kind], MarkerTool.new(document, kind))
-	_add_tool("DEL", "Delete: click", null, EraseTool.new(document))
+		_add_tool(hint, EditorGeometry.MARKER_STRIPS[kind], MarkerTool.new(document, kind))
+	_add_tool("Delete: click", &"icon_erase", EraseTool.new(document))
 
 
-func _add_tool(text: String, hint: String, icon: Variant, tool: EditorTool) -> void:
+func _add_tool(hint: String, icon: StringName, tool: EditorTool) -> void:
 	var button := Button.new()
-	button.text = text
 	button.tooltip_text = hint
 	button.toggle_mode = true
 	button.button_group = _tool_group
 	button.focus_mode = Control.FOCUS_NONE
-	button.custom_minimum_size = Vector2(ICON_SIZE + 4, ICON_SIZE)
-	if icon is StringName:
-		var strip_name: StringName = icon
-		button.icon = _first_frame(strip_name)
-		button.expand_icon = true
-		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.custom_minimum_size = Vector2(ICON_SIZE + 2, ICON_SIZE)
+	button.icon = _first_frame(icon)
+	button.expand_icon = true
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.pressed.connect(_select_tool.bind(tool))
 	_tools.add_child(button)
 	if tool is SelectTool:

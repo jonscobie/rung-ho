@@ -15,12 +15,18 @@ const MAX_NAME_LENGTH := 24
 static func to_text(level: LevelData) -> String:
 	var girders: Array[Array] = []
 	for girder in level.girders:
-		girders.append([girder.start.x, girder.start.y, girder.end.x, girder.end.y])
+		var row: Array = [girder.start.x, girder.start.y, girder.end.x, girder.end.y]
+		if girder.surface != GirderData.Surface.NORMAL:
+			row.append(GirderData.SURFACE_NAMES[girder.surface])
+		girders.append(row)
 	var ladders: Array[Dictionary] = []
 	for ladder in level.ladders:
-		ladders.append(
-			{"x": ladder.x, "top": ladder.top, "bottom": ladder.bottom, "broken": ladder.broken}
-		)
+		var row := {
+			"x": ladder.x, "top": ladder.top, "bottom": ladder.bottom, "broken": ladder.broken
+		}
+		if ladder.moving:
+			row["moving"] = true
+		ladders.append(row)
 	var lifts: Array[Dictionary] = []
 	for lift in level.lifts:
 		lifts.append({"x": lift.x, "top": lift.top, "bottom": lift.bottom})
@@ -134,15 +140,18 @@ static func _read_girders(data: Variant, level: LevelData) -> String:
 		if not row is Array:
 			return "Invalid girder"
 		var values: Array = row
-		if values.size() != 4 or not values.all(JsonRead.is_int):
+		if values.size() < 4 or values.size() > 5 or not values.slice(0, 4).all(JsonRead.is_int):
 			return "Invalid girder"
+		var surface := _surface_index(values)
+		if surface == -1:
+			return "Unknown girder surface"
 		var from := Vector2i(JsonRead.to_int(values[0]), JsonRead.to_int(values[1]))
 		var to := Vector2i(JsonRead.to_int(values[2]), JsonRead.to_int(values[3]))
 		if not (_on_screen(from) and _on_screen(to)):
 			return "Girder is off the screen"
 		if from.x == to.x:
 			return "Girder has no length"
-		level.girders.append(GirderData.new(from, to))
+		level.girders.append(GirderData.new(from, to, surface as GirderData.Surface))
 	return ""
 
 
@@ -157,9 +166,12 @@ static func _read_ladders(data: Variant, level: LevelData) -> String:
 		for key: String in ["x", "top", "bottom"]:
 			if not JsonRead.has_int(values, key):
 				return "Invalid ladder"
-		if not values.get("broken", false) is bool:
+		if not (values.get("broken", false) is bool and values.get("moving", false) is bool):
 			return "Invalid ladder"
 		var broken: bool = values.get("broken", false)
+		var moving: bool = values.get("moving", false)
+		if broken and moving:
+			return "Ladder cannot be both broken and moving"
 		var x := JsonRead.to_int(values["x"])
 		var top := JsonRead.to_int(values["top"])
 		var bottom := JsonRead.to_int(values["bottom"])
@@ -167,7 +179,7 @@ static func _read_ladders(data: Variant, level: LevelData) -> String:
 			return "Ladder is off the screen"
 		if top == bottom:
 			return "Ladder has no length"
-		level.ladders.append(LadderData.new(x, top, bottom, broken))
+		level.ladders.append(LadderData.new(x, top, bottom, broken, moving))
 	return ""
 
 
@@ -214,6 +226,16 @@ static func _read_markers(data: Variant, level: LevelData) -> String:
 			return "Object is off the screen"
 		level.markers.append(MarkerData.new(kind as MarkerData.Kind, position))
 	return ""
+
+
+## The optional fifth value of a girder. Returns -1 if it is not a known surface.
+static func _surface_index(values: Array) -> int:
+	if values.size() < 5:
+		return GirderData.Surface.NORMAL
+	if not values[4] is String:
+		return -1
+	var surface_name: String = values[4]
+	return GirderData.SURFACE_NAMES.find(surface_name)
 
 
 static func _is_list(data: Variant, limit: int) -> bool:

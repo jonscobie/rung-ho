@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installs the pinned toolchain into .tools/. Nothing is installed system-wide.
 # Safe to re-run: completed steps are skipped.
-# Usage: tools/setup.sh [godot|templates|python]...   (default: all)
+# Usage: tools/setup.sh [godot|templates|python|nfpm]...   (default: all)
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -68,13 +68,24 @@ install_python() {
 	echo "python: ready"
 }
 
+install_nfpm() {
+	local archive="nfpm_${NFPM_VERSION}_Linux_x86_64.tar.gz"
+	[[ -x "$tools/nfpm" && "$("$tools/nfpm" --version)" == *"$NFPM_VERSION"* ]] || {
+		curl --fail --location --silent --show-error --retry 3 --output "$cache/$archive" \
+			"https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/$archive"
+		echo "$NFPM_SHA256  $cache/$archive" | sha256sum --check --strict --quiet
+		tar --extract --gzip --file "$cache/$archive" --directory "$tools" nfpm
+	}
+	echo "nfpm: ready"
+}
+
 steps=("$@")
-[[ ${#steps[@]} -gt 0 ]] || steps=(godot templates python)
+[[ ${#steps[@]} -gt 0 ]] || steps=(godot templates python nfpm)
 fetch_sums
 pids=()
 for step in "${steps[@]}"; do
 	case "$step" in
-		godot | templates | python) "install_$step" & pids+=($!) ;;
+		godot | templates | python | nfpm) "install_$step" & pids+=($!) ;;
 		*) echo "Unknown step: $step" >&2; exit 2 ;;
 	esac
 done

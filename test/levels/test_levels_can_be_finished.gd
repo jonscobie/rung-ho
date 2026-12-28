@@ -4,6 +4,9 @@ extends GutTest
 
 const MAX_FRAMES := 60 * 60
 
+## The next girder on the way to the goal, for each girder visited in this level.
+var _route: Dictionary[int, int] = {}
+
 
 func after_each() -> void:
 	_release()
@@ -23,8 +26,10 @@ func test_every_level_can_be_finished() -> void:
 func _finish(path: String, level: LevelData) -> void:
 	var world := LevelWorld.new()
 	world.configure(level, 1)
+	world.hide()  # Drawing is slow and does not affect the result.
 	add_child(world)
 	watch_signals(world)
+	_route.clear()
 	var geometry := LevelGeometry.new(level)
 	var goal := level.first_marker(MarkerData.Kind.GOAL)
 	var goal_girder := geometry.landing(goal.position.x, goal.position.y - 4.0, 360)
@@ -41,7 +46,7 @@ func _finish(path: String, level: LevelData) -> void:
 	autofree(world)
 
 
-## Heads for the ladder that starts the shortest route to the goal's girder.
+## Takes the next step of the shortest route to the goal's girder.
 func _steer(player: Player, geometry: LevelGeometry, goal_girder: int, goal_x: float) -> void:
 	if player.state == Player.State.CLIMB:
 		return
@@ -52,30 +57,47 @@ func _steer(player: Player, geometry: LevelGeometry, goal_girder: int, goal_x: f
 	if girder == goal_girder:
 		_walk_towards(player, goal_x)
 		return
-	var ladder := _next_ladder(geometry, girder, goal_girder)
-	if ladder == null:
+	if not _route.has(girder):
+		_route[girder] = _next_girder(geometry, girder, goal_girder)
+	var next := _route[girder]
+	if next == LevelGeometry.NONE:
 		return
-	if absf(player.position.x - ladder.x) <= 2.0:
+	var ladder := _ladder_between(geometry, girder, next)
+	if ladder == null:
+		_walk_towards(player, geometry.girders[next].start.x + 8.0)
+	elif absf(player.position.x - ladder.x) <= 2.0:
 		Input.action_press(&"move_up" if ladder.lower == girder else &"move_down")
 	else:
 		_walk_towards(player, ladder.x)
 
 
-## Breadth-first search from the goal, over intact ladders only.
-func _next_ladder(geometry: LevelGeometry, from: int, goal: int) -> LadderSpan:
+## Breadth-first search from the goal, over intact ladders and girders that touch.
+func _next_girder(geometry: LevelGeometry, from: int, goal: int) -> int:
 	var seen: Array[int] = [goal]
 	var queue: Array[int] = [goal]
 	while not queue.is_empty():
 		var current: int = queue.pop_front()
-		for ladder in geometry.ladders:
-			if ladder.broken or not current in [ladder.upper, ladder.lower]:
+		for other in geometry.girders.size():
+			if other in seen or not _are_joined(geometry, current, other):
 				continue
-			var other := ladder.lower if current == ladder.upper else ladder.upper
 			if other == from:
-				return ladder
-			if not other in seen:
-				seen.append(other)
-				queue.append(other)
+				return current
+			seen.append(other)
+			queue.append(other)
+	return LevelGeometry.NONE
+
+
+func _are_joined(geometry: LevelGeometry, a: int, b: int) -> bool:
+	var first := geometry.girders[a]
+	var second := geometry.girders[b]
+	var is_touching := first.end == second.start or second.end == first.start
+	return is_touching or _ladder_between(geometry, a, b) != null
+
+
+func _ladder_between(geometry: LevelGeometry, a: int, b: int) -> LadderSpan:
+	for ladder in geometry.ladders:
+		if not ladder.broken and [ladder.upper, ladder.lower] in [[a, b], [b, a]]:
+			return ladder
 	return null
 
 

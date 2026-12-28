@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://src/ui/high_scores_panel.tscn" id="3"]
 [ext_resource type="Script" path="res://src/actors/strip_sprite.gd" id="4"]
 [ext_resource type="PackedScene" path="res://src/editor/level_picker.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://src/ui/groups_panel.tscn" id="6"]
 
 [node name="TitleScreen" type="Control"]
 layout_mode = 3
@@ -27,7 +28,7 @@ script = ExtResource("4")
 animation = &"player_walk"
 
 [node name="Barrel" type="Sprite2D" parent="."]
-position = Vector2(420, 270)
+position = Vector2(446, 270)
 scale = Vector2(3, 3)
 script = ExtResource("4")
 animation = &"barrel_roll"
@@ -52,9 +53,9 @@ horizontal_alignment = 1
 
 [node name="Menu" type="VBoxContainer" parent="."]
 layout_mode = 1
-offset_left = 250.0
-offset_top = 130.0
-offset_right = 390.0
+offset_left = 225.0
+offset_top = 116.0
+offset_right = 415.0
 offset_bottom = 270.0
 theme_override_constants/separation = 5
 
@@ -62,6 +63,11 @@ theme_override_constants/separation = 5
 unique_name_in_owner = true
 layout_mode = 2
 text = "PLAY"
+
+[node name="Group" type="Button" parent="Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "GROUP"
 
 [node name="Custom" type="Button" parent="Menu"]
 unique_name_in_owner = true
@@ -106,5 +112,9 @@ unique_name_in_owner = true
 visible = false
 
 [node name="LevelPicker" parent="." instance=ExtResource("5")]
+unique_name_in_owner = true
+visible = false
+
+[node name="GroupsPanel" parent="." instance=ExtResource("6")]
 unique_name_in_owner = true
 visible = false

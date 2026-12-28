@@ -2,13 +2,21 @@ class_name GirderData
 extends RefCounted
 ## A walkable line. The start is always the left end.
 
+enum Surface { NORMAL, BELT_LEFT, BELT_RIGHT, CRUMBLING }
+
+## Names used in level files. Order matches Surface.
+const SURFACE_NAMES: Array[String] = ["normal", "belt_left", "belt_right", "crumbling"]
+const BELT_SPEED := 28.0
+
 var start: Vector2i
 var end: Vector2i
+var surface: Surface
 
 
-func _init(from: Vector2i, to: Vector2i) -> void:
+func _init(from: Vector2i, to: Vector2i, p_surface := Surface.NORMAL) -> void:
 	start = from if from.x <= to.x else to
 	end = to if from.x <= to.x else from
+	surface = p_surface
 
 
 func contains_x(x: float) -> bool:
@@ -36,3 +44,17 @@ func downhill() -> int:
 
 func length() -> int:
 	return end.x - start.x
+
+
+## Horizontal speed at which a belt carries things. Zero for other surfaces.
+func belt_velocity() -> float:
+	match surface:
+		Surface.BELT_LEFT:
+			return -BELT_SPEED
+		Surface.BELT_RIGHT:
+			return BELT_SPEED
+	return 0.0
+
+
+func is_crumbling() -> bool:
+	return surface == Surface.CRUMBLING

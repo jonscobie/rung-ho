@@ -244,6 +244,42 @@ GIRDER = [
     "rrrrrrrr",
     "RRRRRRRR",
 ]
+BELT = [
+    "gggggggg",
+    "kkGGkkkk",
+    "kkkGGkkk",
+    "kkGGkkkk",
+    "gggggggg",
+    "GGGGGGGG",
+]
+CRUMBLING = [
+    "nnnnnNnnnNnnnnnn",
+    "nNnnnNnnNnnnnNnn",
+    "nnNnNnnnNnnnNnnn",
+    "NnnNnnnn.NnNnnNn",
+    ".NNn.NnN..NN.nN.",
+    "..N...N....N..N.",
+]
+ICON_SELECT = [
+    "w.......",
+    "ww......",
+    "www.....",
+    "wwww....",
+    "wwwww...",
+    "www.....",
+    "w.ww....",
+    "...w....",
+]
+ICON_ERASE = [
+    "r......r",
+    ".r....r.",
+    "..r..r..",
+    "...rr...",
+    "...rr...",
+    "..r..r..",
+    ".r....r.",
+    "r......r",
+]
 LIFT = [
     "y" * 32,
     "yyoo" * 8,
@@ -358,6 +394,23 @@ def help_bubble() -> Image.Image:
     return image
 
 
+def ladder_icon(kind: str) -> Image.Image:
+    """A short ladder for the editor's toolbar."""
+    color = PALETTE["y" if kind == "moving" else "b"]
+    image = Image.new("RGBA", (12, 12))
+    draw = ImageDraw.Draw(image)
+    draw.line((2, 0, 2, 11), fill=color)
+    draw.line((9, 0, 9, 11), fill=color)
+    for y in (1, 4, 7, 10):
+        draw.line((2, y, 9, y), fill=color)
+    if kind == "broken":
+        draw.rectangle((0, 4, 11, 7), fill=(0, 0, 0, 0))
+    elif kind == "moving":
+        draw.rectangle((0, 0, 11, 4), fill=(0, 0, 0, 0))
+        draw.polygon(((3, 3), (8, 3), (5, 0)), fill=PALETTE["w"])
+    return image
+
+
 def poof(radius: int) -> Image.Image:
     image = Image.new("RGBA", (16, 16))
     draw = ImageDraw.Draw(image)
@@ -413,7 +466,16 @@ def build_strips() -> dict[str, Strip]:
         "poof": Strip([poof(2), poof(4), poof(6)], 12),
         "girder": Strip([grid(GIRDER)]),
         "lift": Strip([grid(LIFT)]),
+        "belt": Strip([grid(BELT)]),
+        "belt_left": Strip([mirrored(grid(BELT))]),
+        "crumbling": Strip([grid(CRUMBLING)]),
+        "icon_select": Strip([grid(ICON_SELECT)]),
+        "icon_erase": Strip([grid(ICON_ERASE)]),
+        "icon_ladder": Strip([ladder_icon("whole")]),
+        "icon_broken": Strip([ladder_icon("broken")]),
+        "icon_moving": Strip([ladder_icon("moving")]),
         "ladder": Strip([grid(LADDER)]),
+        "ladder_moving": Strip([grid([row.replace("b", "y") for row in LADDER])]),
     }
 
 

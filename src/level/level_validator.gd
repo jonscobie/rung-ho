@@ -6,6 +6,9 @@ const MIN_GIRDER_LENGTH := 16
 const MAX_SLOPE := 0.4
 ## How far above a girder an object may be placed.
 const SUPPORT_DISTANCE := 48.0
+const NEEDS_FIRM_GROUND: Array[MarkerData.Kind] = [
+	MarkerData.Kind.PLAYER, MarkerData.Kind.GOAL, MarkerData.Kind.BOSS
+]
 ## What the player can be relied on to jump, slightly less than the true limits.
 const JUMP_RISE := 16.0
 const JUMP_GAP := 32.0
@@ -69,6 +72,16 @@ static func _check_ladders(geometry: LevelGeometry, issues: Array[LevelIssue]) -
 		elif ladder.upper == ladder.lower:
 			var where := Vector2i(roundi(ladder.x), roundi(ladder.top))
 			issues.append(LevelIssue.new("Ladder is too short", where))
+		elif _rests_on_crumbling(geometry, ladder):
+			var where := Vector2i(roundi(ladder.x), roundi(ladder.top))
+			issues.append(LevelIssue.new("Ladder cannot join a crumbling girder", where))
+
+
+static func _rests_on_crumbling(geometry: LevelGeometry, ladder: LadderSpan) -> bool:
+	return (
+		geometry.girders[ladder.upper].is_crumbling()
+		or geometry.girders[ladder.lower].is_crumbling()
+	)
 
 
 static func _check_lifts(level: LevelData, issues: Array[LevelIssue]) -> void:
@@ -91,9 +104,13 @@ static func _check_support(
 	level: LevelData, geometry: LevelGeometry, issues: Array[LevelIssue]
 ) -> void:
 	for marker in level.markers:
-		if _girder_under(geometry, marker) == LevelGeometry.NONE:
+		var girder := _girder_under(geometry, marker)
+		if girder == LevelGeometry.NONE:
 			var name := MarkerData.NAMES[marker.kind].capitalize()
 			issues.append(LevelIssue.new("%s needs a girder below" % name, marker.position))
+		elif marker.kind in NEEDS_FIRM_GROUND and geometry.girders[girder].is_crumbling():
+			var name := MarkerData.NAMES[marker.kind].capitalize()
+			issues.append(LevelIssue.new("%s needs firm ground" % name, marker.position))
 
 
 static func _check_reachable(

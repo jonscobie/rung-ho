@@ -83,6 +83,7 @@ def build() -> dict[str, Samples]:
         "score": melody([12, 19], 0.07),
         "pickup": melody([7, 12, 16, 19], 0.05),
         "smash": mix(noise(0.25, 6, 1), tone(220, 60, 0.25)),
+        "crumble": noise(0.35, 18, 4),
         "throw": noise(0.12, 14, 2),
         "die": tone(700, 90, 0.8) + noise(0.3, 20, 3),
         "win": melody([0, 4, 7, 12, 7, 12, 16, 19], 0.11),

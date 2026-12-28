@@ -2,7 +2,9 @@ class_name LineTool
 extends EditorTool
 ## Draws a girder, ladder or lift by dragging from one end to the other.
 
-enum Shape { GIRDER, LADDER, BROKEN_LADDER, LIFT }
+enum Shape { GIRDER, BELT, CRUMBLING, LADDER, BROKEN_LADDER, MOVING_LADDER, LIFT }
+
+const HORIZONTAL: Array[Shape] = [Shape.GIRDER, Shape.BELT, Shape.CRUMBLING]
 
 var _shape: Shape
 var _is_drawing := false
@@ -25,7 +27,7 @@ func drag(point: Vector2) -> void:
 	if not _is_drawing:
 		return
 	_to = EditorGeometry.snap(point)
-	if _shape != Shape.GIRDER:
+	if not _shape in HORIZONTAL:
 		_to.x = _from.x
 
 
@@ -37,10 +39,25 @@ func release(point: Vector2) -> void:
 	match _shape:
 		Shape.GIRDER:
 			document.add_girder(_from, _to)
+		Shape.BELT:
+			# A belt runs in the direction it was drawn.
+			var is_rightward := _to.x > _from.x
+			var surface := GirderData.Surface.BELT_LEFT
+			if is_rightward:
+				surface = GirderData.Surface.BELT_RIGHT
+			document.add_girder(_from, _to, surface)
+		Shape.CRUMBLING:
+			document.add_girder(_from, _to, GirderData.Surface.CRUMBLING)
 		Shape.LIFT:
 			document.add_lift(_from.x, _from.y, _to.y)
 		_:
-			document.add_ladder(_from.x, _from.y, _to.y, _shape == Shape.BROKEN_LADDER)
+			document.add_ladder(
+				_from.x,
+				_from.y,
+				_to.y,
+				_shape == Shape.BROKEN_LADDER,
+				_shape == Shape.MOVING_LADDER
+			)
 
 
 func preview() -> PackedVector2Array:

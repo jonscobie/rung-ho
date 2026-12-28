@@ -18,7 +18,8 @@ jobs:
           - { target: lint, tools: python }
           - { target: test-unit, tools: godot }
           - { target: test-integration, tools: godot }
-          - { target: export-linux, tools: godot templates }
+          - { target: test-levels, tools: godot }
+          - { target: package, tools: godot templates nfpm }
     name: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@v4
@@ -28,8 +29,10 @@ jobs:
           key: tools-${{ matrix.target }}-${{ hashFiles('tools/versions.env', 'tools/setup.sh') }}
       - run: tools/setup.sh ${{ matrix.tools }}
       - run: make ${{ matrix.target }}
-      - if: matrix.target == 'export-linux'
+      - if: matrix.target == 'package'
         uses: actions/upload-artifact@v4
         with:
           name: girder-panic-linux
-          path: build/linux
+          path: |
+            build/linux
+            build/packages

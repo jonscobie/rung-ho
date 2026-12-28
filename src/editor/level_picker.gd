@@ -4,8 +4,8 @@ extends MenuPanel
 
 signal level_chosen(level: LevelData, path: String)
 
-## Also offer the built-in levels, which open as new copies.
-@export var include_built_in := false
+## True in the editor, which also offers the built-in levels as new copies.
+@export var for_editing := false
 
 var library := LevelLibrary.new()
 
@@ -28,7 +28,7 @@ func _opened() -> void:
 	_list.clear()
 	for path in library.user_paths():
 		_add_row(path, "")
-	if include_built_in:
+	if for_editing:
 		for path in library.built_in_paths():
 			_add_row(path, "COPY OF ")
 	if _list.item_count == 0:
@@ -49,7 +49,8 @@ func _add_row(path: String, prefix: String) -> void:
 
 func _choose(index: int) -> void:
 	var path: String = _list.get_item_metadata(index)
-	var result := library.load_level(path)
+	# Unfinished levels can be opened for editing, but not played.
+	var result := library.load_level(path) if for_editing else library.load_playable(path)
 	if not result.is_ok():
 		_message.text = result.error
 		return

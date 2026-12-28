@@ -44,6 +44,7 @@ func test_barrels_leave_the_screen_rather_than_piling_up() -> void:
 	for level in _levels:
 		var world := LevelWorld.new()
 		world.configure(level, 1)
+		world.hide()  # Drawing is slow and does not affect the result.
 		add_child_autofree(world)
 		world.player.process_mode = Node.PROCESS_MODE_DISABLED
 		worlds.append(world)

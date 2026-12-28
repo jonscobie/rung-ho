@@ -11,21 +11,24 @@ const LIFT := preload("res://src/actors/lift.tscn")
 const PICKUP := preload("res://src/actors/bonus_pickup.tscn")
 
 
-## One static body holding a one-way platform for every girder.
-static func build_girders(level: LevelData) -> StaticBody2D:
-	var body := StaticBody2D.new()
-	body.name = "Girders"
-	body.collision_layer = 1
-	body.collision_mask = 0
+## One static body for each girder, in the same order.
+static func build_girders(level: LevelData) -> Array[StaticBody2D]:
+	var bodies: Array[StaticBody2D] = []
 	var thickness := Vector2(0, GIRDER_THICKNESS)
 	for girder in level.girders:
+		var body := StaticBody2D.new()
+		body.collision_layer = 1
+		body.collision_mask = 0
+		# The physics engine carries the player along at this velocity.
+		body.constant_linear_velocity = (Vector2(1.0, girder.slope()) * girder.belt_velocity())
 		var shape := CollisionPolygon2D.new()
 		var from := Vector2(girder.start)
 		var to := Vector2(girder.end)
 		shape.polygon = PackedVector2Array([from, to, to + thickness, from + thickness])
 		shape.one_way_collision = true
 		body.add_child(shape)
-	return body
+		bodies.append(body)
+	return bodies
 
 
 static func build_lifts(level: LevelData) -> Array[Lift]:

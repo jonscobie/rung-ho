@@ -10,10 +10,16 @@ func show_title() -> void:
 	_show(_instantiate(TITLE))
 
 
-func play_campaign() -> void:
+## Plays the selected level group. Returns false if none of its levels can be played.
+func play_group() -> bool:
+	var group := Groups.selected()
+	var levels := Groups.library.playable_levels(group)
+	if levels.is_empty():
+		return false
 	var screen: GameScreen = _instantiate(GAME)
-	screen.configure_campaign()
+	screen.configure_group(levels, group.id)
 	_show(screen)
+	return true
 
 
 ## Plays a single level without affecting high scores.

@@ -1,6 +1,6 @@
 # Contributing
 
-Run `make setup` once, then `make -j3 check` before committing. It runs the formatter check,
+Run `make setup` once, then `make -j4 check` before committing. It runs the formatter check,
 linter, unit tests and gameplay tests, as CI does. `make format` fixes formatting.
 
 ## Layout
@@ -14,7 +14,7 @@ linter, unit tests and gameplay tests, as CI does. `make format` fixes formattin
 | `src/editor` | Level editor |
 | `src/ui` | Menus and dialogs |
 | `src/services` | Autoloads: settings, input, sound, scores, screen changes |
-| `levels` | Built-in levels, played in file name order |
+| `levels` | Built-in levels. File name order is the order of the main game |
 | `tools` | Setup, test runner and asset generator |
 
 ## Conventions
@@ -24,12 +24,21 @@ linter, unit tests and gameplay tests, as CI does. `make format` fixes formattin
 - Pass random generators in. Hazards must follow the same path for the same seed.
 - Treat level files as untrusted input. `LevelSerializer` is the only reader.
 - Tests of rules go in `test/unit`. Tests that need physics or scenes go in `test/integration`.
+  Checks of the built-in levels go in `test/levels`; one of them plays each level to the end.
   To run one file: `make test-unit GUT_ARGS=-gselect=test_scoring`.
 
 ## Handling and difficulty
 
 Player movement values are in `src/actors/player/player_tuning.tres`. The increase in
 difficulty per loop is in `src/core/difficulty_curve.gd`.
+
+## Adding a built-in level
+
+Make it in the editor, then copy it from the user level folder into `levels` with a number in
+front. `make test-levels` expects each level to have faster, more frequent barrels than the
+one before, and a route to the goal that needs no jumps or lifts. Update the expected number
+of levels in `test/levels/test_level_progression.gd` and `test/integration/test_groups.gd`.
+Renaming a built-in level removes it from players' own groups, so avoid it after a release.
 
 ## Art and sound
 

@@ -4,6 +4,8 @@ extends RefCounted
 
 const BUILT_IN_DIRECTORY := "res://levels"
 const EXTENSION := "json"
+const BUILT_IN_PREFIX := "builtin/"
+const CUSTOM_PREFIX := "custom/"
 
 var _user_directory: String
 
@@ -32,6 +34,39 @@ func load_level(path: String) -> LevelParseResult:
 	if file.get_length() > LevelSerializer.MAX_TEXT_LENGTH:
 		return LevelParseResult.failure("File is too large")
 	return LevelSerializer.parse(file.get_as_text())
+
+
+## Loads a level only if it can be played and finished.
+func load_playable(path: String) -> LevelParseResult:
+	var result := load_level(path)
+	if not result.is_ok():
+		return result
+	var issues := LevelValidator.validate(result.level)
+	if not issues.is_empty():
+		return LevelParseResult.failure(issues[0].message)
+	return result
+
+
+## Short name for a level file that groups can store, whichever folder it is in.
+func reference_for(path: String) -> String:
+	var is_built_in := path.begins_with(BUILT_IN_DIRECTORY)
+	return (BUILT_IN_PREFIX if is_built_in else CUSTOM_PREFIX) + path.get_file()
+
+
+## The file for a reference that has passed is_reference().
+func path_for(reference: String) -> String:
+	var is_built_in := reference.begins_with(BUILT_IN_PREFIX)
+	var directory := BUILT_IN_DIRECTORY if is_built_in else _user_directory
+	return directory.path_join(reference.get_file())
+
+
+## Accepts only a plain file name in one of the two level folders.
+func is_reference(text: String) -> bool:
+	for prefix: String in [BUILT_IN_PREFIX, CUSTOM_PREFIX]:
+		var file_name := text.trim_prefix(prefix)
+		if text.begins_with(prefix) and file_name.is_valid_filename():
+			return file_name.get_extension() == EXTENSION
+	return false
 
 
 func path_for_title(title: String) -> String:

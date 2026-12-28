@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs one test suite headlessly. Usage: tools/run_tests.sh unit|integration [GUT options]
+# Runs one test suite headlessly. Usage: tools/run_tests.sh unit|integration|levels [GUT options]
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

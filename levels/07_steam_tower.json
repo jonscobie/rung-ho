@@ -69,7 +69,8 @@
       "x": 320,
       "top": 248,
       "bottom": 296,
-      "broken": false
+      "broken": false,
+      "moving": true
     },
     {
       "x": 160,
@@ -99,7 +100,8 @@
       "x": 320,
       "top": 152,
       "bottom": 200,
-      "broken": false
+      "broken": false,
+      "moving": true
     },
     {
       "x": 208,

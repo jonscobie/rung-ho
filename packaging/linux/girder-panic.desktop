@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Girder Panic
+GenericName=Arcade platformer
+Comment=Climb the girders, dodge the barrels and rescue Ada
+Exec=girder-panic
+Icon=girder-panic
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=platformer;retro;barrels;

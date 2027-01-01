@@ -56,3 +56,26 @@ jobs:
           Get-Content out.txt, err.txt
           if ($run.ExitCode -ne 0) { throw "Exit code $($run.ExitCode)" }
           if (Select-String -Path out.txt, err.txt -Pattern 'SCRIPT ERROR' -Quiet) { throw 'Script error' }
+
+  macos:
+    name: runs on macOS (${{ matrix.processor }})
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { processor: Apple, runner: macos-15 }
+          - { processor: Intel, runner: macos-15-intel }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: rung-ho-packages
+      - name: Check the signature, then start the game without a display
+        timeout-minutes: 3
+        run: |
+          ditto -xk rung-ho-*-macos-universal.zip game
+          app="$(echo game/*.app)"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          "$app/Contents/MacOS/"* --headless --quit-after 120 2>&1 | tee output.txt
+          if grep -q 'SCRIPT ERROR' output.txt; then exit 1; fi

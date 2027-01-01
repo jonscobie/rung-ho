@@ -36,6 +36,8 @@ var _waiting_slot := 0
 func _ready() -> void:
 	super()
 	_build_key_grid()
+	if OS.has_feature("macos"):
+		_fullscreen.text = "FULL SCREEN"
 	_fullscreen.toggled.connect(func(on: bool) -> void: Settings.fullscreen = on)
 	_music.value_changed.connect(func(value: float) -> void: Settings.music_volume = value)
 	_sfx.value_changed.connect(_on_sfx_changed)

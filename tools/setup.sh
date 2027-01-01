@@ -54,12 +54,13 @@ install_godot() {
 
 install_templates() {
 	[[ -f "$templates/linux_release.x86_64" && -f "$templates/windows_release_x86_64.exe" &&
-		-f "$templates/android_debug.apk" ]] || {
+		-f "$templates/android_debug.apk" && -f "$templates/macos.zip" ]] || {
 		local archive="Godot_v${release}_export_templates.tpz"
 		fetch_verified "$archive"
 		mkdir -p "$templates"
 		unzip -ojq "$cache/$archive" 'templates/linux_*.x86_64' \
-			'templates/windows_*_x86_64.exe' 'templates/android_*.apk' 'templates/version.txt' -d "$templates"
+			'templates/windows_*_x86_64.exe' 'templates/android_*.apk' 'templates/macos.zip' \
+			'templates/version.txt' -d "$templates"
 		rm -f "$cache/$archive" # over 1 GB and no longer needed
 	}
 	echo "templates: ready"

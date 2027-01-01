@@ -9,7 +9,7 @@ BINARY := build/linux/rung-ho.x86_64
 
 .DEFAULT_GOAL := help
 .PHONY: help setup run run-phone edit assets import format lint test test-unit test-integration test-levels check \
-	export-linux export-windows export-android package package-android clean
+	export-linux export-windows export-macos export-android package package-android clean
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -62,14 +62,19 @@ export-windows: import ## Build the Windows release binary
 	mkdir -p build/windows
 	$(GODOT) --headless --path . --export-release "Windows" build/windows/rung-ho.exe
 
+export-macos: import ## Build the macOS app, zipped, for Apple and Intel processors
+	mkdir -p build/macos
+	$(GODOT) --headless --path . --export-release "macOS" build/macos/rung-ho.zip
+
 export-android: import ## Build an Android test .apk (needs `tools/setup.sh android`)
 	mkdir -p build/android
 	$(GODOT) --headless --path . --export-debug "Android" build/android/rung-ho-debug.apk
 
 # The exports share a cache, so they run one after the other even under `make -j`.
-package: ## Build the .deb, .rpm and Windows .zip into build/packages/
+package: ## Build the .deb, .rpm, Windows .zip and macOS .zip into build/packages/
 	$(MAKE) export-linux
 	$(MAKE) export-windows
+	$(MAKE) export-macos
 	tools/package.sh
 
 package-android: import ## Build the signed release .apk into build/packages-android/

@@ -26,4 +26,22 @@ cp packaging/GODOT_LICENSE.txt packaging/GODOT_COPYRIGHT.txt "$staging/"
 python3 -m zipfile -c "$output/$folder-x86_64.zip" "$staging"
 rm -rf "$staging"
 
+# Godot has already zipped the signed app, so the notices go beside it without unpacking it.
+macos="$output/rung-ho-$VERSION-macos-universal.zip"
+cp build/macos/rung-ho.zip "$macos"
+python3 - "$macos" <<'EOF'
+import sys
+import zipfile
+
+NOTICES = {
+    "LICENSE.txt": "LICENSE",
+    "THIRD_PARTY.txt": "THIRD_PARTY.md",
+    "GODOT_LICENSE.txt": "packaging/GODOT_LICENSE.txt",
+    "GODOT_COPYRIGHT.txt": "packaging/GODOT_COPYRIGHT.txt",
+}
+with zipfile.ZipFile(sys.argv[1], "a", zipfile.ZIP_DEFLATED) as archive:
+    for name, source in NOTICES.items():
+        archive.write(source, name)
+EOF
+
 (cd "$output" && sha256sum -- *.deb *.rpm *.zip >SHA256SUMS)

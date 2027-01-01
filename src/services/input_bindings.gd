@@ -50,6 +50,11 @@ func key_label(key: Key) -> String:
 	return OS.get_keycode_string(local if local != KEY_NONE else key)
 
 
+## The fixed keys for full screen. A Mac uses F11 itself, to show the desktop.
+func full_screen_text(is_mac := OS.has_feature("macos")) -> String:
+	return "OPTION+RETURN" if is_mac else "F11 / ALT+ENTER"
+
+
 ## The player's keys for an action, as printed on their keyboard.
 func keys_text(action: StringName, separator: String) -> String:
 	var names := PackedStringArray()

@@ -58,3 +58,12 @@ func test_invalid_saved_data_keeps_defaults() -> void:
 	for data: Dictionary in [{}, {&"jump": "x"}, duplicate, empty]:
 		assert_false(bindings.load_dictionary(data))
 	assert_eq(bindings.key_for(&"jump", 0), KEY_SPACE)
+
+
+func test_a_mac_puts_the_hammer_on_x_first() -> void:
+	var bindings := KeyBindings.new()
+	bindings.reset(true)
+	assert_eq(bindings.key_for(&"hammer", 0), KEY_X)
+	assert_eq(bindings.key_for(&"hammer", 1), KEY_CTRL)
+	assert_eq(bindings.key_for(&"jump", 0), KEY_SPACE)
+	assert_true(KeyBindings.new().load_dictionary(bindings.to_dictionary()))

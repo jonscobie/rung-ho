@@ -14,11 +14,6 @@ const TILED: Dictionary[StringName, Vector2] = {
 	&"ladder": Vector2(10, 20),
 	&"ladder_moving": Vector2(10, 20),
 }
-## Controls that cannot be changed, as action, keys and gamepad.
-const FIXED_CONTROLS: Array[Array] = [
-	["PAUSE", "ESCAPE", "START"],
-	["FULL SCREEN", "F11 / ALT+ENTER", "-"],
-]
 
 var _pages: Array[HelpPage] = []
 var _shown := 0
@@ -108,8 +103,8 @@ func _controls() -> GridContainer:
 			grid,
 			[OptionsPanel.ACTION_LABELS[action], InputBindings.keys_text(action, " / "), gamepad]
 		)
-	for control in FIXED_CONTROLS:
-		_add_cells(grid, PackedStringArray(control))
+	_add_cells(grid, ["PAUSE", "ESCAPE", "START"])
+	_add_cells(grid, ["FULL SCREEN", InputBindings.full_screen_text(), "-"])
 	_add_cells(grid, ["CHANGE KEYS IN OPTIONS", "", ""])
 	return grid
 

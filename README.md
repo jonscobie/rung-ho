@@ -15,13 +15,14 @@ the inventor who built him and the only one who can switch him off.
 - Rebindable keys, gamepad support and full screen
 - Plays entirely offline
 
-Linux is the main platform. There is also a Windows build, and one for Android. Both are new and
-lightly tested.
+Linux is the main platform. There are also versions for Windows, macOS and Android, which
+are newer and have had less testing.
 
 ## Install
 
 Downloads are on the [releases page](https://github.com/jonscobie/rung-ho/releases).
-The Linux and Windows versions are for 64-bit Intel and AMD systems.
+The Linux and Windows versions are for 64-bit Intel and AMD systems. The macOS version is for
+both Apple and Intel processors.
 
 ### Linux
 
@@ -42,6 +43,18 @@ continue, choose **More info**, then **Run anyway**.
 
 Settings, levels and scores are kept in `%APPDATA%\rung-ho`.
 
+### macOS
+
+For macOS 13 or later on Apple processors, or macOS 11 or later on Intel. Unpack the
+`macos-universal.zip` file and move **Rung Ho!** to your Applications folder. The
+game is not registered with Apple, so macOS blocks it the first time. To allow it:
+
+1. Try to open it, then close the warning.
+2. Open **System Settings → Privacy & Security** and scroll down to the message about Rung Ho!.
+3. Choose **Open Anyway** and confirm.
+
+Settings, levels and scores are kept in `~/Library/Application Support/rung-ho`.
+
 ### Android
 
 For 64-bit phones with Android 7 or later. Download the `android-arm64.apk` file on the phone
@@ -59,7 +72,7 @@ including Godot, is downloaded into `.tools/` and checked against its published 
 make setup          # once; downloads over 1 GB of export templates
 make run            # play from source
 make export-linux   # writes build/linux/rung-ho.x86_64
-make package        # writes a .deb, .rpm and Windows .zip to build/packages
+make package        # writes the Linux, Windows and macOS packages to build/packages
 ```
 
 Run `make` to list every target.
@@ -70,9 +83,9 @@ Run `make` to list every target.
 |---|---|---|
 | Move and climb | Arrow keys or WASD | D-pad or left stick |
 | Jump | Space | South button (A) |
-| Use hammer | Ctrl or X | West button (X) |
+| Use hammer | Ctrl or X (on a Mac, X comes first) | West button (X) |
 | Pause | Escape | Start |
-| Full screen | F11 or Alt+Enter | |
+| Full screen | F11 or Alt+Enter (Option+Return on a Mac) | |
 
 Change the movement, jump and hammer keys under **Options**.
 
@@ -137,7 +150,7 @@ starting point. The status line shows the first thing to fix, and problems are c
 game returns you to the editor. Ctrl+Z, Ctrl+Y, Ctrl+S and Delete work as usual.
 
 Levels are JSON files in `~/.local/share/rung-ho/levels`, or `%APPDATA%\rung-ho\levels`
-on Windows. **Open level folder** in the level list takes you there. To share one, send the file.
+on Windows, or `~/Library/Application Support/rung-ho/levels` on a Mac. **Open level folder** in the level list takes you there. To share one, send the file.
 To play one, copy it there and choose **Custom levels**, or add it to a group. Levels played
 from **Custom levels** or the editor are for practice and do not count towards top scores.
 

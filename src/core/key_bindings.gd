@@ -18,6 +18,9 @@ const DEFAULTS: Dictionary[StringName, Array] = {
 	&"hammer": [KEY_CTRL, KEY_X],
 }
 
+## On a Mac, Ctrl with an arrow key switches desktops, so Ctrl is only the alternate there.
+const MAC_HAMMER: Array[Key] = [KEY_X, KEY_CTRL]
+
 var _keys: Dictionary[StringName, PackedInt32Array] = {}
 
 
@@ -25,9 +28,11 @@ func _init() -> void:
 	reset()
 
 
-func reset() -> void:
+func reset(is_mac := OS.has_feature("macos")) -> void:
 	for action in ACTIONS:
 		_keys[action] = PackedInt32Array(DEFAULTS[action])
+	if is_mac:
+		_keys[&"hammer"] = PackedInt32Array(MAC_HAMMER)
 
 
 func key_for(action: StringName, slot: int) -> Key:

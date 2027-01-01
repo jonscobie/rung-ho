@@ -2,9 +2,12 @@ extends Node
 ## Autoload. User preferences, saved to user://settings.cfg.
 
 signal fullscreen_changed(enabled: bool)
+signal zoom_changed(zoom: float)
 
 const PATH := "user://settings.cfg"
 const DEFAULT_VOLUME := 0.8
+const DEFAULT_ZOOM := 1.5
+const MAX_ZOOM := 2.5
 
 var fullscreen := false:
 	set = set_fullscreen
@@ -12,6 +15,9 @@ var music_volume := DEFAULT_VOLUME:
 	set = set_music_volume
 var sfx_volume := DEFAULT_VOLUME:
 	set = set_sfx_volume
+## How closely a phone follows the player. 1 shows the whole level.
+var zoom := DEFAULT_ZOOM:
+	set = set_zoom
 ## The level group last chosen, looked up by Groups.
 var group_id := LevelGroup.DEFAULT_ID
 ## Saved key bindings, interpreted by InputBindings.
@@ -52,6 +58,11 @@ func set_sfx_volume(value: float) -> void:
 	_apply_volume(&"Sfx", sfx_volume)
 
 
+func set_zoom(value: float) -> void:
+	zoom = clampf(value, 1.0, MAX_ZOOM)
+	zoom_changed.emit(zoom)
+
+
 func load_from(path: String) -> void:
 	var file := ConfigFile.new()
 	if FileAccess.file_exists(path) and file.load(path) != OK:
@@ -59,6 +70,8 @@ func load_from(path: String) -> void:
 		file = ConfigFile.new()
 	var saved_fullscreen: Variant = file.get_value("display", "fullscreen", false)
 	fullscreen = saved_fullscreen is bool and saved_fullscreen == true
+	var saved_zoom: Variant = file.get_value("display", "zoom", DEFAULT_ZOOM)
+	zoom = JsonRead.to_float(saved_zoom) if JsonRead.is_number(saved_zoom) else DEFAULT_ZOOM
 	music_volume = _read_volume(file, "music")
 	sfx_volume = _read_volume(file, "sfx")
 	var saved_group: Variant = file.get_value("game", "group", LevelGroup.DEFAULT_ID)
@@ -72,6 +85,7 @@ func load_from(path: String) -> void:
 func save(path := PATH) -> Error:
 	var file := ConfigFile.new()
 	file.set_value("display", "fullscreen", fullscreen)
+	file.set_value("display", "zoom", zoom)
 	file.set_value("audio", "music", music_volume)
 	file.set_value("audio", "sfx", sfx_volume)
 	file.set_value("game", "group", group_id)

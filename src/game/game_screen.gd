@@ -18,7 +18,8 @@ var _group_id := LevelGroup.DEFAULT_ID
 var _on_exit := Callable()
 var _bonus: BonusTimer
 
-@onready var _world_canvas: CanvasLayer = $WorldCanvas
+@onready var _view: LevelView = $WorldCanvas
+@onready var _surround: Surround = %Surround
 @onready var _world_layer: Node2D = $WorldCanvas/WorldLayer
 @onready var _hud: Hud = %Hud
 @onready var _message: Label = %Message
@@ -51,8 +52,7 @@ func _ready() -> void:
 	_initials.submitted.connect(_on_initials_submitted)
 	_initials.closed.connect(_exit)
 	_touch.pause_requested.connect(_pause_menu.open)
-	get_viewport().size_changed.connect(_center_world)
-	_center_world()
+	_view.moved.connect(_surround.cover_outside)
 	_hud.show_lives(session.lives)
 	_on_score_changed(0)
 	_start_level()
@@ -80,10 +80,6 @@ func _notification(what: int) -> void:
 			_pause_menu.open()
 
 
-func _center_world() -> void:
-	_world_canvas.offset = Surround.level_origin(get_viewport().get_visible_rect().size)
-
-
 func _start_level() -> void:
 	if world != null:
 		_world_layer.remove_child(world)
@@ -99,6 +95,7 @@ func _start_level() -> void:
 	world.goal_reached.connect(_on_goal_reached)
 	world.process_mode = Node.PROCESS_MODE_DISABLED
 	_world_layer.add_child(world)
+	_view.begin(world.player, READY_SECONDS)
 	world.player.hammer.changed.connect(_on_hammer_changed)
 	_bonus.expired.connect(world.expire)
 	_touch.show_hammer(HammerState.Phase.NONE)

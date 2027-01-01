@@ -66,7 +66,9 @@ Run `make` to list every target.
 Change the movement, jump and hammer keys under **Options**.
 
 On a touch screen, controls appear when you touch it: a pad for the left thumb, and jump,
-hammer and pause for the right. They go away when you use a key or gamepad.
+hammer and pause for the right. They go away when you use a key or gamepad. On a phone, the
+view zooms in and follows you. Change how closely under **Options**, or set it to 1x to see the
+whole level.
 
 ## How to play
 

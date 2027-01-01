@@ -53,6 +53,14 @@ func set_is_phone(value: bool) -> void:
 	get_window().content_scale_aspect = (
 		Window.CONTENT_SCALE_ASPECT_EXPAND if value else Window.CONTENT_SCALE_ASPECT_KEEP
 	)
+	# Phones come in many sizes, so the game fills the height of the screen at any scale.
+	# Drawing at the screen's own resolution keeps the pixels sharp.
+	get_window().content_scale_stretch = (
+		Window.CONTENT_SCALE_STRETCH_FRACTIONAL if value else Window.CONTENT_SCALE_STRETCH_INTEGER
+	)
+	get_window().content_scale_mode = (
+		Window.CONTENT_SCALE_MODE_CANVAS_ITEMS if value else Window.CONTENT_SCALE_MODE_VIEWPORT
+	)
 	_size_menus(PHONE_MENU if value else COMPUTER_MENU)
 
 

@@ -13,12 +13,14 @@ func after_each() -> void:
 func test_settings_round_trip() -> void:
 	Settings.music_volume = 0.3
 	Settings.sfx_volume = 0.0
+	Settings.zoom = 2.25
 	Settings.keys = InputBindings.bindings.to_dictionary()
 	assert_eq(Settings.save(PATH), OK)
 	Settings.load_from("user://does_not_exist.cfg")
 	assert_eq(Settings.music_volume, Settings.DEFAULT_VOLUME)
 	Settings.load_from(PATH)
 	assert_almost_eq(Settings.music_volume, 0.3, 0.001)
+	assert_eq(Settings.zoom, 2.25)
 	assert_true(AudioServer.is_bus_mute(AudioServer.get_bus_index(&"Sfx")))
 	assert_true(KeyBindings.new().load_dictionary(Settings.keys))
 

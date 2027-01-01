@@ -20,6 +20,8 @@ var _waiting_slot := 0
 @onready var _fullscreen: CheckButton = %Fullscreen
 @onready var _music: HSlider = %Music
 @onready var _sfx: HSlider = %SfxVolume
+@onready var _zoom: HSlider = %Zoom
+@onready var _zoom_label: Label = %ZoomLabel
 @onready var _keys: GridContainer = %Keys
 @onready var _hint: Label = %Hint
 
@@ -30,12 +32,15 @@ func _ready() -> void:
 	_fullscreen.toggled.connect(func(on: bool) -> void: Settings.fullscreen = on)
 	_music.value_changed.connect(func(value: float) -> void: Settings.music_volume = value)
 	_sfx.value_changed.connect(_on_sfx_changed)
+	_zoom.value_changed.connect(_on_zoom_changed)
 	Settings.fullscreen_changed.connect(_fullscreen.set_pressed_no_signal)
 	var reset: Button = %Reset
 	reset.pressed.connect(_on_reset_pressed)
 	var back: Button = %Back
 	back.pressed.connect(close)
 	closed.connect(_on_closed)
+	var zoom_row: Control = %ZoomRow
+	zoom_row.visible = Device.is_phone
 	if Device.is_phone:
 		_adapt_to_phone(reset)
 
@@ -58,6 +63,8 @@ func _opened() -> void:
 	_fullscreen.set_pressed_no_signal(Settings.fullscreen)
 	_music.set_value_no_signal(Settings.music_volume)
 	_sfx.set_value_no_signal(Settings.sfx_volume)
+	_zoom.set_value_no_signal(Settings.zoom)
+	_show_zoom()
 	_hint.text = HINT
 	_refresh_keys()
 	if Device.is_phone:
@@ -70,8 +77,10 @@ func _opened() -> void:
 func _adapt_to_phone(reset: Button) -> void:
 	for control: Control in [_fullscreen, _keys, _hint, reset]:
 		control.hide()
-	for slider: HSlider in [_music, _sfx]:
+	for slider: HSlider in [_music, _sfx, _zoom]:
 		slider.custom_minimum_size.y = 32
+	# Fits the longest value, so that the slider stays put while it is dragged.
+	_zoom_label.custom_minimum_size.x = 130
 
 
 func _build_key_grid() -> void:
@@ -140,6 +149,15 @@ func _clear_focused() -> bool:
 func _on_sfx_changed(value: float) -> void:
 	Settings.sfx_volume = value
 	Sfx.play(&"score")
+
+
+func _on_zoom_changed(value: float) -> void:
+	Settings.zoom = value
+	_show_zoom()
+
+
+func _show_zoom() -> void:
+	_zoom_label.text = "ZOOM %sX" % String.num(Settings.zoom, 2)
 
 
 func _on_reset_pressed() -> void:

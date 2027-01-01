@@ -50,6 +50,21 @@ max_value = 1.0
 step = 0.1
 size_flags_vertical = 4
 
+[node name="ZoomRow" type="HBoxContainer" parent="Panel/Rows"]
+unique_name_in_owner = true
+
+[node name="ZoomLabel" type="Label" parent="Panel/Rows/ZoomRow"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+
+[node name="Zoom" type="HSlider" parent="Panel/Rows/ZoomRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(172, 12)
+min_value = 1.0
+max_value = 2.5
+step = 0.25
+size_flags_vertical = 4
+
 [node name="Keys" type="GridContainer" parent="Panel/Rows"]
 unique_name_in_owner = true
 columns = 3

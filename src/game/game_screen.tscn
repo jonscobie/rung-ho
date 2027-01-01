@@ -6,12 +6,14 @@
 [ext_resource type="PackedScene" path="res://src/ui/initials_entry.tscn" id="4"]
 [ext_resource type="Script" path="res://src/game/surround.gd" id="5"]
 [ext_resource type="Script" path="res://src/game/touch_controls.gd" id="6"]
+[ext_resource type="Script" path="res://src/game/level_view.gd" id="7"]
 
 [node name="GameScreen" type="Node"]
 script = ExtResource("1")
 
 [node name="WorldCanvas" type="CanvasLayer" parent="."]
 layer = 0
+script = ExtResource("7")
 
 [node name="WorldLayer" type="Node2D" parent="WorldCanvas"]
 
@@ -21,6 +23,7 @@ one_shot = true
 [node name="Overlay" type="CanvasLayer" parent="."]
 
 [node name="Surround" type="Control" parent="Overlay"]
+unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

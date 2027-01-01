@@ -25,7 +25,7 @@ static func all(hammer_keys: String, is_phone := false) -> Array[HelpPage]:
 			. _row(&"player_walk", "LEFT THUMB: SLIDE ON THE PAD TO WALK AND CLIMB.")
 			. _row(&"player_jump", "RIGHT THUMB: THE ARROW JUMPS.")
 			. _row(&"hammer", "THIS BUTTON LIGHTS UP WHEN YOU CARRY A HAMMER.")
-			. _row(&"player_idle", "GO BACK TO PAUSE. GAMEPADS WORK TOO.")
+			. _row(&"player_idle", "GO BACK TO PAUSE. CHANGE THE ZOOM IN OPTIONS.")
 		)
 	else:
 		controls.lists_controls = true

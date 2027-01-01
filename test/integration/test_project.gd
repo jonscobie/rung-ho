@@ -19,6 +19,15 @@ func test_every_scene_instantiates() -> void:
 		node.free()
 
 
+## Android refuses an update unless this number has gone up. 1.2.3 becomes 10203.
+func test_android_version_code_matches_the_version() -> void:
+	var version: String = ProjectSettings.get_setting("application/config/version")
+	var parts := version.split(".")
+	var expected := int(parts[0]) * 10000 + int(parts[1]) * 100 + int(parts[2])
+	var presets := FileAccess.get_file_as_string("res://export_presets.cfg")
+	assert_string_contains(presets, "\nversion/code=%d\n" % expected)
+
+
 ## Exported games ignore a control's anchors unless its scene also says it uses them. Running
 ## from source hides the mistake, which leaves the control in the top left corner.
 func test_anchored_controls_set_their_layout_mode() -> void:

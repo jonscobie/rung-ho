@@ -9,7 +9,7 @@ BINARY := build/linux/rung-ho.x86_64
 
 .DEFAULT_GOAL := help
 .PHONY: help setup run run-phone edit assets import format lint test test-unit test-integration test-levels check \
-	export-linux export-windows export-android package clean
+	export-linux export-windows export-android package package-android clean
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -71,6 +71,9 @@ package: ## Build the .deb, .rpm and Windows .zip into build/packages/
 	$(MAKE) export-linux
 	$(MAKE) export-windows
 	tools/package.sh
+
+package-android: import ## Build the signed release .apk into build/packages-android/
+	tools/package_android.sh
 
 clean: ## Remove build output and the import cache
 	rm -rf build .godot

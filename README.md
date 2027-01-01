@@ -12,13 +12,13 @@ the inventor who built him and the only one who can switch him off.
 - Rebindable keys, gamepad support and full screen
 - Plays entirely offline
 
-Linux is the main platform. There is also a Windows build, which is new and lightly tested,
-and an experimental Android version that you can build yourself.
+Linux is the main platform. There is also a Windows build, and one for Android. Both are new and
+lightly tested.
 
 ## Install
 
-Downloads are on the [releases page](https://github.com/jonscobie/rung-ho/releases),
-for 64-bit Intel and AMD systems.
+Downloads are on the [releases page](https://github.com/jonscobie/rung-ho/releases).
+The Linux and Windows versions are for 64-bit Intel and AMD systems.
 
 ### Linux
 
@@ -38,6 +38,14 @@ The game is not signed, so Windows may warn about an unknown publisher the first
 continue, choose **More info**, then **Run anyway**.
 
 Settings, levels and scores are kept in `%APPDATA%\rung-ho`.
+
+### Android
+
+For 64-bit phones with Android 7 or later. Download the `android-arm64.apk` file on the phone
+and open it. Android asks you to allow installing from your browser or file manager first. On
+a Samsung phone, you may also need to turn off **Auto Blocker** while you install it.
+
+Uninstalling the game deletes its settings and scores. The level editor is not included.
 
 ## Build and run
 

@@ -3,3 +3,5 @@
 build/
 *.translation
 __pycache__/
+*.keystore
+*.p12

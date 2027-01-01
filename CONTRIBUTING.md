@@ -49,7 +49,7 @@ in `THIRD_PARTY.md`.
 
 ## Android
 
-This is experimental, and only makes test builds that are not signed for release.
+To build and install a test version:
 
 ```sh
 tools/setup.sh android templates   # accepts Google's Android SDK licence for you
@@ -63,9 +63,35 @@ To install it, turn on USB debugging on the phone, connect it, and run
 Phones get larger menus, on-screen controls and no level editor. `src/services/device.gd`
 decides which version is running.
 
+### Android releases
+
+Android only accepts an update signed with the same key as the installed version, so a
+release needs one permanent key. Create it once, outside this folder:
+
+```sh
+.tools/jdk/bin/keytool -genkeypair -storetype PKCS12 -keystore ~/rung-ho-release.keystore \
+  -alias rung-ho -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Rung Ho"
+```
+
+Choose a long password without a `$`, which Godot cannot handle.
+
+**Back up the file and its password.** If either is lost, players must uninstall the game,
+and lose their scores, to get a new version. Never commit the key.
+
+GitHub signs releases using two repository secrets:
+
+| Secret | Value |
+|---|---|
+| `ANDROID_KEYSTORE` | The output of `base64 -w0 ~/rung-ho-release.keystore` |
+| `ANDROID_KEYSTORE_PASSWORD` | The password |
+
+To build a signed package yourself, set the variables listed in `tools/package_android.sh`
+and run `make package-android`.
+
 ## Making a release
 
-1. Set `config/version` in `project.godot`, then commit and push.
+1. Set `config/version` in `project.godot` and the matching `version/code` in
+   `export_presets.cfg` (1.2.3 is 10203), then commit and push.
 2. Tag that commit with the same version and push the tag:
 
    ```sh

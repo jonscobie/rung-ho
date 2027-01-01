@@ -91,17 +91,19 @@ and run `make package-android`.
 ## Making a release
 
 1. Set `config/version` in `project.godot` and the matching `version/code` in
-   `export_presets.cfg` (1.2.3 is 10203), then commit and push.
-2. Tag that commit with the same version and push the tag:
+   `export_presets.cfg` (1.2.3 is 10203).
+2. Write the release notes in `docs/releases/1.2.3.md`, then commit and push. They are for
+   players: say what is new to them rather than listing commits.
+3. Tag that commit with the same version and push the tag:
 
    ```sh
    git tag -s v1.2.3 -m "Rung Ho! 1.2.3"
    git push origin v1.2.3
    ```
 
-3. GitHub runs every check, builds the packages and drafts a release. If the tag and the
-   version differ, it stops at once.
-4. Edit the notes on the draft and publish it.
+4. GitHub runs every check, builds the packages and drafts a release with your notes. If the
+   tag and the version differ, or there are no notes, it stops at once.
+5. Check the draft and publish it.
 
 ## Changing Godot version
 

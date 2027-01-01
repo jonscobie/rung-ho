@@ -10,6 +10,8 @@ const MAX_LADDERS := 200
 const MAX_LIFTS := 50
 const MAX_MARKERS := 100
 const MAX_NAME_LENGTH := 24
+## Optional tuning values, left out of the file when zero.
+const KIND_CHANCES: Array[String] = ["bouncy_chance", "burning_chance", "steel_chance"]
 
 
 static func to_text(level: LevelData) -> String:
@@ -42,17 +44,21 @@ static func to_text(level: LevelData) -> String:
 				}
 			)
 		)
+	var tuning := {
+		"barrel_interval": level.tuning.barrel_interval,
+		"barrel_speed": level.tuning.barrel_speed,
+		"ladder_chance": level.tuning.ladder_chance,
+		"bonus": level.tuning.bonus,
+	}
+	for kind: String in KIND_CHANCES:
+		var chance: float = level.tuning.get(kind)
+		if chance > 0.0:
+			tuning[kind] = chance
 	var document := {
 		"format": FORMAT,
 		"title": level.title,
 		"author": level.author,
-		"tuning":
-		{
-			"barrel_interval": level.tuning.barrel_interval,
-			"barrel_speed": level.tuning.barrel_speed,
-			"ladder_chance": level.tuning.ladder_chance,
-			"bonus": level.tuning.bonus,
-		},
+		"tuning": tuning,
 		"girders": girders,
 		"ladders": ladders,
 		"lifts": lifts,
@@ -129,6 +135,8 @@ static func _read_tuning(data: Variant, level: LevelData) -> String:
 	tuning.bonus = roundi(
 		_clamped(values.get("bonus", tuning.bonus), Vector2(LevelTuning.BONUS_RANGE))
 	)
+	for kind: String in KIND_CHANCES:
+		tuning.set(kind, _clamped(values.get(kind, 0.0), LevelTuning.KIND_CHANCE_RANGE))
 	return ""
 
 

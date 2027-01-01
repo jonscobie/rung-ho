@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://src/editor/level_picker.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://src/ui/groups_panel.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://src/ui/help_panel.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://src/ui/play_panel.tscn" id="8"]
 
 [node name="TitleScreen" type="Control"]
 layout_mode = 3
@@ -144,6 +145,11 @@ unique_name_in_owner = true
 visible = false
 
 [node name="HelpPanel" parent="." instance=ExtResource("7")]
+layout_mode = 1
+unique_name_in_owner = true
+visible = false
+
+[node name="PlayPanel" parent="." instance=ExtResource("8")]
 layout_mode = 1
 unique_name_in_owner = true
 visible = false

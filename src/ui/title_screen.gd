@@ -3,6 +3,7 @@ extends Control
 ## The main menu.
 
 @onready var _play: Button = %Play
+@onready var _play_panel: PlayPanel = %PlayPanel
 @onready var _top: Label = %Top
 @onready var _group_button: Button = %Group
 @onready var _groups: GroupsPanel = %GroupsPanel
@@ -24,7 +25,9 @@ func _ready() -> void:
 	title.text = project_name
 	var version: Label = %Version
 	version.text = "V%s" % ProjectSettings.get_setting("application/config/version")
-	_connect_button(_play, _play_group)
+	_connect_button(_play, _open_play_panel)
+	for panel: MenuPanel in [_play_panel, _options]:
+		panel.closed.connect(_show_group)
 	_connect_button(_group_button, _groups.open)
 	_groups.group_selected.connect(_show_group)
 	_show_group()
@@ -60,9 +63,13 @@ func _on_level_chosen(level: LevelData, _path: String) -> void:
 func _show_group() -> void:
 	var group := Groups.selected()
 	_group_button.text = "GROUP: %s" % group.title
-	_top.text = "TOP SCORE %06d" % Scores.table_for(group.id).top_score()
+	var board := Scores.board(group.id, Settings.easy_mode)
+	var label := "TOP EASY SCORE" if Settings.easy_mode else "TOP SCORE"
+	_top.text = "%s %06d" % [label, Scores.table_for(board).top_score()]
 
 
-func _play_group() -> void:
-	if not SceneRouter.play_group():
+func _open_play_panel() -> void:
+	if _play_panel.has_levels():
+		_play_panel.open()
+	else:
 		_top.text = "THIS GROUP HAS NO LEVELS THAT CAN BE PLAYED"

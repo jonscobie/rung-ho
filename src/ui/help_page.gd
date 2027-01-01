@@ -49,6 +49,14 @@ static func all(hammer_keys: String, is_phone := false) -> Array[HelpPage]:
 		),
 		(
 			HelpPage
+			. new("SPECIAL BARRELS")
+			. _row(&"bouncy_roll", "GREEN ONES BOUNCE. RUN UNDER THEM.")
+			. _row(&"burning_roll", "RED ONES ARE ALIGHT, AND SOON TURN INTO FIREBALLS.")
+			. _row(&"steel_roll", "GREY ONES ARE STEEL. HIT THEM TWICE.")
+			. _row(&"switch", "ON THE LAST LEVEL, REACH ADA, THEN CLANKER'S SWITCH.")
+		),
+		(
+			HelpPage
 			. new("MOVING PARTS")
 			. _row(&"lift", "LIFTS CARRY YOU BETWEEN FLOORS. BARRELS FALL PAST THEM.")
 			. _row(&"belt", "CONVEYOR BELTS CARRY YOU ALONG.")
@@ -63,6 +71,14 @@ static func all(hammer_keys: String, is_phone := false) -> Array[HelpPage]:
 			. _row(&"pickup", "COLLECT A LUNCHBOX: %d." % ScoreKeeper.PICKUP_POINTS)
 			. _row(&"goal", "REACH ADA: THE BONUS LEFT ON THE CLOCK.")
 			. _row(&"heart", "EXTRA LIFE: EVERY %d POINTS." % ScoreKeeper.EXTRA_LIFE_EVERY)
+		),
+		(
+			HelpPage
+			. new("WAYS TO PLAY")
+			. _row(&"ladder", "START FROM ANY LEVEL YOU HAVE REACHED.")
+			. _row(&"star", "EARN 3 STARS: FINISH, LOSE NO LIVES, GET ALL LUNCHBOXES.")
+			. _row(&"barrel_roll", "DAILY CHALLENGE: THE SAME LEVEL AND BARRELS FOR EVERYONE.")
+			. _row(&"heart", "EASY MODE: 5 LIVES, SLOWER BARRELS AND ITS OWN TOP TEN.")
 		),
 	]
 	if not is_phone:

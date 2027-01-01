@@ -70,3 +70,30 @@ func test_corrupt_files_are_backed_up(
 	AtomicFile.write_text(PATH, text)
 	assert_eq(HighScoreStore.new(PATH).load_table().top_score(), 0)
 	assert_eq(FileAccess.get_file_as_string(PATH + ".bak"), text)
+
+
+func test_time_is_kept_and_shown_on_the_players_clock() -> void:
+	# 1 January 2027, 17:05 UTC.
+	var entry := HighScoreEntry.new("JOE", 500, 3, 1798823100)
+	var loaded := HighScoreEntry.from_variant(JSON.parse_string(JSON.stringify(entry.to_variant())))
+	assert_eq(loaded.time, entry.time)
+	assert_eq(loaded.time_text(0), " 1 JAN 2027 17:05")
+	assert_eq(loaded.time_text(-18 * 60), "31 DEC 2026 23:05")
+
+
+func test_scores_without_a_usable_time_still_load(
+	time: Variant = use_parameters([null, "soon", -5, 1e300])
+) -> void:
+	var row := {"initials": "JOE", "score": 500, "level": 3}
+	if time != null:
+		row["time"] = time
+	var entry := HighScoreEntry.from_variant(row)
+	assert_eq(entry.score, 500)
+	assert_eq(entry.time_text(0), "-")
+
+
+func test_new_scores_are_stamped_with_the_current_time() -> void:
+	Scores.submit("time-test", "JOE", 500, 1)
+	var entry := Scores.table_for("time-test").entries()[0]
+	assert_almost_eq(float(entry.time), Time.get_unix_time_from_system(), 5.0)
+	Scores.forget("time-test")

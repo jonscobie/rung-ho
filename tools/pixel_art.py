@@ -1,6 +1,7 @@
 """Original pixel art, drawn from character grids and simple shapes."""
 
 import math
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -186,6 +187,17 @@ HEART = [
     "...rrr...",
     "....r....",
 ]
+STAR = [
+    "....y....",
+    "....y....",
+    "...yyy...",
+    "yyyywyyyy",
+    ".yyyyyyy.",
+    "..yyyyy..",
+    "..yyyyy..",
+    ".yyy.yyy.",
+    ".o.....o.",
+]
 HAMMER = [
     "................",
     "................",
@@ -300,30 +312,70 @@ def mirrored(image: Image.Image) -> Image.Image:
     return image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
 
 
-def barrel_side(angle: float) -> Image.Image:
+@dataclass(frozen=True)
+class BarrelLook:
+    """Palette keys for one type of barrel."""
+
+    fill: str
+    rim: str
+    hoop: str
+    mark: str
+
+
+WOOD = BarrelLook("n", "N", "g", "y")
+BOUNCY = BarrelLook("t", "T", "y", "w")
+BURNING = BarrelLook("r", "R", "o", "y")
+STEEL = BarrelLook("g", "G", "w", "b")
+
+
+def barrel_side(angle: float, look: BarrelLook, dented: bool = False) -> Image.Image:
     """A barrel seen end-on, with a plank mark that shows it rolling."""
     image = Image.new("RGBA", (12, 12))
     draw = ImageDraw.Draw(image)
-    draw.ellipse((0, 0, 11, 11), fill=PALETTE["n"], outline=PALETTE["N"])
+    draw.ellipse((0, 0, 11, 11), fill=PALETTE[look.fill], outline=PALETTE[look.rim])
     dx, dy = 3.2 * math.cos(angle), 3.2 * math.sin(angle)
-    draw.line((5.5 - dx, 5.5 - dy, 5.5 + dx, 5.5 + dy), fill=PALETTE["N"], width=2)
-    draw.point((round(5.5 + dy), round(5.5 - dx)), fill=PALETTE["y"])
+    draw.line((5.5 - dx, 5.5 - dy, 5.5 + dx, 5.5 + dy), fill=PALETTE[look.rim], width=2)
+    draw.point((round(5.5 + dy), round(5.5 - dx)), fill=PALETTE[look.mark])
+    if dented:
+        x, y = 5.5 + 5.0 * math.cos(angle + 0.8), 5.5 + 5.0 * math.sin(angle + 0.8)
+        draw.ellipse((x - 2, y - 2, x + 2, y + 2), fill=PALETTE["k"])
     return image
 
 
-def barrel_front(offset: int) -> Image.Image:
+def barrel_front(offset: int, look: BarrelLook, dented: bool = False) -> Image.Image:
     """A barrel seen from the side, as it slides down a ladder."""
     image = Image.new("RGBA", (12, 12))
     draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle((0, 1, 11, 10), 2, fill=PALETTE["n"], outline=PALETTE["N"])
-    draw.line((2, 1, 2, 10), fill=PALETTE["g"])
-    draw.line((9, 1, 9, 10), fill=PALETTE["g"])
+    box = (0, 1, 11, 10)
+    draw.rounded_rectangle(box, 2, fill=PALETTE[look.fill], outline=PALETTE[look.rim])
+    draw.line((2, 1, 2, 10), fill=PALETTE[look.hoop])
+    draw.line((9, 1, 9, 10), fill=PALETTE[look.hoop])
     for y in (3 + offset, 7 + offset):
-        draw.line((3, y, 8, y), fill=PALETTE["N"])
+        draw.line((3, y, 8, y), fill=PALETTE[look.rim])
+    if dented:
+        draw.ellipse((4, 0, 8, 3), fill=PALETTE["k"])
     return image
 
 
-def boss(arm: str, blink: bool = False) -> Image.Image:
+def barrel_strips(name: str, look: BarrelLook, dented: bool = False) -> dict[str, Strip]:
+    rolling = [barrel_side(i * math.pi / 4, look, dented) for i in range(8)]
+    return {
+        f"{name}_roll": Strip(rolling, 16),
+        f"{name}_drop": Strip([barrel_front(offset, look, dented) for offset in (0, 1)], 8),
+    }
+
+
+def switch(is_lit: bool) -> Image.Image:
+    """The off switch on the boss, shown once Ada has opened its cover."""
+    image = Image.new("RGBA", (14, 12))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, 0, 13, 11), fill=PALETTE["w"], outline=PALETTE["k"])
+    fill = PALETTE["y" if is_lit else "r"]
+    draw.ellipse((3, 2, 10, 9), fill=fill, outline=PALETTE["R"])
+    return image
+
+
+def boss(arm: str, blink: bool = False, is_off: bool = False) -> Image.Image:
     """Old Clanker: a bad-tempered walking boiler."""
     image = Image.new("RGBA", (48, 40))
     draw = ImageDraw.Draw(image)
@@ -336,13 +388,13 @@ def boss(arm: str, blink: bool = False) -> Image.Image:
     for x in range(13, 36, 5):
         draw.point((x, 21), fill=PALETTE["y"])
     for x in (16, 26):  # eyes under heavy brows
-        draw.rectangle((x, 11, x + 6, 16), fill=ink if blink else PALETTE["w"])
+        draw.rectangle((x, 11, x + 6, 16), fill=ink if blink or is_off else PALETTE["w"])
         draw.rectangle((x + 2, 13, x + 4, 16), fill=ink)
     draw.line((14, 9, 22, 12), fill=ink, width=2)
     draw.line((34, 9, 26, 12), fill=ink, width=2)
     draw.rectangle((16, 24, 32, 29), fill=ink)  # furnace grille
     for x in range(17, 32, 3):
-        draw.rectangle((x, 25, x + 1, 28), fill=PALETTE["y"])
+        draw.rectangle((x, 25, x + 1, 28), fill=dark if is_off else PALETTE["y"])
     for x in (13, 28):  # legs
         draw.rectangle((x, 33, x + 6, 37), fill=dark)
         draw.rectangle((x - 2, 37, x + 8, 39), fill=steel)
@@ -454,11 +506,18 @@ def build_strips() -> dict[str, Strip]:
         "goal": Strip([ada, ada, ada_waving, ada, ada_waving, ada], 4),
         "help": Strip([no_bubble, bubble, bubble], 1),
         "heart": Strip([grid(HEART)]),
+        "star": Strip([grid(STAR)]),
+        "star_empty": Strip([grid([re.sub("[^.]", "G", row) for row in STAR])]),
         "boss_idle": Strip([boss("rest")] * 5 + [boss("rest", blink=True)], 5),
         "boss_lift": Strip([boss("up")]),
         "boss_throw": Strip([boss("throw")]),
-        "barrel_roll": Strip([barrel_side(i * math.pi / 4) for i in range(8)], 16),
-        "barrel_drop": Strip([barrel_front(0), barrel_front(1)], 8),
+        "boss_off": Strip([boss("rest", is_off=True)]),
+        "switch": Strip([switch(True), switch(False)], 6),
+        **barrel_strips("barrel", WOOD),
+        **barrel_strips("bouncy", BOUNCY),
+        **barrel_strips("burning", BURNING),
+        **barrel_strips("steel", STEEL),
+        **barrel_strips("dented", STEEL, dented=True),
         "fireball": Strip([flame, mirrored(flame)], 6),
         "hammer": Strip([hammer]),
         "hammer_swing": Strip([hammer.rotate(-90)]),

@@ -18,7 +18,8 @@ func delete(group: LevelGroup) -> Error:
 	var error := library.delete(group)
 	if error != OK:
 		return error
-	Scores.forget(group.id)
+	for is_easy: bool in [false, true]:
+		Scores.forget(Scores.board(group.id, is_easy))
 	if Settings.group_id == group.id:
 		select(library.default_group())
 	return OK

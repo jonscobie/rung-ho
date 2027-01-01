@@ -50,6 +50,16 @@ func key_label(key: Key) -> String:
 	return OS.get_keycode_string(local if local != KEY_NONE else key)
 
 
+## The player's keys for an action, as printed on their keyboard.
+func keys_text(action: StringName, separator: String) -> String:
+	var names := PackedStringArray()
+	for slot in KeyBindings.SLOTS:
+		var key := bindings.key_for(action, slot)
+		if key != KEY_NONE:
+			names.append(key_label(key).to_upper())
+	return separator.join(names)
+
+
 func _apply() -> void:
 	for action in KeyBindings.ACTIONS:
 		_reset_action(action)

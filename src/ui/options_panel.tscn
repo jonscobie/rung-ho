@@ -65,6 +65,30 @@ max_value = 2.5
 step = 0.25
 size_flags_vertical = 4
 
+[node name="Switches" type="GridContainer" parent="Panel/Rows"]
+columns = 2
+theme_override_constants/h_separation = 12
+
+[node name="Easy" type="CheckButton" parent="Panel/Rows/Switches"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+text = "EASY (NEW GAMES)"
+
+[node name="Hints" type="CheckButton" parent="Panel/Rows/Switches"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+text = "HINTS (LEVEL 1)"
+
+[node name="Shake" type="CheckButton" parent="Panel/Rows/Switches"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+text = "SCREEN SHAKE"
+
+[node name="Vibration" type="CheckButton" parent="Panel/Rows/Switches"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+text = "VIBRATION"
+
 [node name="Keys" type="GridContainer" parent="Panel/Rows"]
 unique_name_in_owner = true
 columns = 3

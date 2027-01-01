@@ -223,7 +223,8 @@ func _check_contacts() -> void:
 	for area in _hurtbox.get_overlapping_areas():
 		if area.is_queued_for_deletion():
 			continue
-		if area is Hazard:
+		var hazard := area as Hazard
+		if hazard != null and not hazard.is_harmless():
 			die()
 			return
 		var item := area as Item

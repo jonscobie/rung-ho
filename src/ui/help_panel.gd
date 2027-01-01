@@ -43,7 +43,7 @@ func _ready() -> void:
 
 
 func _opened() -> void:
-	_pages = HelpPage.all(_keys_text(&"hammer", " OR "), Device.is_phone)
+	_pages = HelpPage.all(InputBindings.keys_text(&"hammer", " OR "), Device.is_phone)
 	_shown = 0
 	_turn(0)
 	_next.grab_focus()
@@ -104,7 +104,10 @@ func _controls() -> GridContainer:
 		var gamepad := "STICK / D-PAD"
 		if not InputBindings.GAMEPAD_AXES.has(action):
 			gamepad = "A" if InputBindings.GAMEPAD_BUTTONS[action] == JOY_BUTTON_A else "X"
-		_add_cells(grid, [OptionsPanel.ACTION_LABELS[action], _keys_text(action, " / "), gamepad])
+		_add_cells(
+			grid,
+			[OptionsPanel.ACTION_LABELS[action], InputBindings.keys_text(action, " / "), gamepad]
+		)
 	for control in FIXED_CONTROLS:
 		_add_cells(grid, PackedStringArray(control))
 	_add_cells(grid, ["CHANGE KEYS IN OPTIONS", "", ""])
@@ -118,13 +121,3 @@ func _add_cells(grid: GridContainer, texts: PackedStringArray, color := Color.WH
 		label.add_theme_color_override("font_color", color)
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(label)
-
-
-## The player's keys for an action, as printed on their keyboard.
-func _keys_text(action: StringName, separator: String) -> String:
-	var names := PackedStringArray()
-	for slot in KeyBindings.SLOTS:
-		var key := InputBindings.bindings.key_for(action, slot)
-		if key != KEY_NONE:
-			names.append(InputBindings.key_label(key).to_upper())
-	return separator.join(names)

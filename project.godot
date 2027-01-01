@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Rung Ho!"
 config/description="A barrel-dodging arcade platformer with a built-in level editor."
-config/version="0.4.1"
+config/version="0.5.0"
 run/main_scene="res://src/ui/title_screen.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="rung-ho"
@@ -22,10 +22,12 @@ boot_splash/show_image=false
 Device="*res://src/services/device.gd"
 Assets="*res://src/services/assets.gd"
 Settings="*res://src/services/settings.gd"
+Feedback="*res://src/services/feedback.gd"
 Pointer="*res://src/services/pointer.gd"
 InputBindings="*res://src/services/input_bindings.gd"
 Sfx="*res://src/services/sfx.gd"
 Scores="*res://src/services/scores.gd"
+Progress="*res://src/services/progress.gd"
 Groups="*res://src/services/groups.gd"
 SceneRouter="*res://src/services/scene_router.gd"
 

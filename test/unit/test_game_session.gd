@@ -57,3 +57,24 @@ func test_limits_never_make_a_hard_level_easier() -> void:
 	var tuning := DifficultyCurve.apply(base, 5)
 	assert_eq(tuning.barrel_interval, 0.6)
 	assert_eq(tuning.barrel_speed, 190.0)
+
+
+func test_starting_further_on_keeps_the_level_number() -> void:
+	var session := GameSession.new(10, 6, GameSession.EASY_LIVES)
+	assert_eq(session.level_number(), 7)
+	assert_eq(session.loop(), 0)
+	assert_eq(session.lives, GameSession.EASY_LIVES)
+	for _i in 3:
+		session.complete_level(0)
+	assert_true(session.is_last_level())
+
+
+func test_easy_mode_is_slower_in_every_way() -> void:
+	var base := LevelTuning.new()
+	base.steel_chance = 0.4
+	var tuning := base.duplicate_tuning()
+	DifficultyCurve.ease_off(tuning)
+	assert_gt(tuning.barrel_interval, base.barrel_interval)
+	assert_lt(tuning.barrel_speed, base.barrel_speed)
+	assert_lt(tuning.ladder_chance, base.ladder_chance)
+	assert_lt(tuning.steel_chance, base.steel_chance)

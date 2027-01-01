@@ -147,10 +147,12 @@ func test_phone_menus_fit_the_screen() -> void:
 	var menu: Control = screen.get_node("Stage/Menu")
 	await wait_process_frames(2)
 	assert_true(bounds.encloses(menu.get_global_rect()), "Title %s" % menu.get_global_rect())
-	for panel_name: String in ["OptionsPanel", "HighScoresPanel", "GroupsPanel", "HelpPanel"]:
+	for panel_name: String in [
+		"PlayPanel", "OptionsPanel", "HighScoresPanel", "GroupsPanel", "HelpPanel"
+	]:
 		var panel: MenuPanel = screen.get_node("%" + panel_name)
 		panel.open()
-		for _page in 6 if panel is HelpPanel else 1:
+		for _page in 8 if panel is HelpPanel else 1:
 			await wait_process_frames(3)
 			var box: Control = panel.get_node("Panel")
 			assert_true(

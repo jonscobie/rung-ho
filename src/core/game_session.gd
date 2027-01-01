@@ -6,17 +6,20 @@ signal lives_changed(lives: int)
 signal game_over
 
 const STARTING_LIVES := 3
+const EASY_LIVES := 5
 
 var score := ScoreKeeper.new()
-var lives := STARTING_LIVES
-## Number of levels completed so far.
-var levels_completed := 0
+var lives: int
+## Number of levels completed so far, including any skipped by starting further on.
+var levels_completed: int
 var _level_count: int
 
 
-func _init(level_count: int) -> void:
+func _init(level_count: int, start := 0, starting_lives := STARTING_LIVES) -> void:
 	assert(level_count > 0)
 	_level_count = level_count
+	levels_completed = start
+	lives = starting_lives
 	score.extra_life_earned.connect(_on_extra_life_earned)
 
 
@@ -29,6 +32,10 @@ func level_index() -> int:
 func loop() -> int:
 	@warning_ignore("integer_division")
 	return levels_completed / _level_count
+
+
+func is_last_level() -> bool:
+	return level_index() == _level_count - 1
 
 
 ## Level number shown to the player, starting at 1 and rising across loops.

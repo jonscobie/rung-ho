@@ -16,11 +16,23 @@
 [ext_resource type="Texture2D" path="res://assets/generated/goal.png" id="t_goal"]
 [ext_resource type="Texture2D" path="res://assets/generated/help.png" id="t_help"]
 [ext_resource type="Texture2D" path="res://assets/generated/heart.png" id="t_heart"]
+[ext_resource type="Texture2D" path="res://assets/generated/star.png" id="t_star"]
+[ext_resource type="Texture2D" path="res://assets/generated/star_empty.png" id="t_star_empty"]
 [ext_resource type="Texture2D" path="res://assets/generated/boss_idle.png" id="t_boss_idle"]
 [ext_resource type="Texture2D" path="res://assets/generated/boss_lift.png" id="t_boss_lift"]
 [ext_resource type="Texture2D" path="res://assets/generated/boss_throw.png" id="t_boss_throw"]
+[ext_resource type="Texture2D" path="res://assets/generated/boss_off.png" id="t_boss_off"]
+[ext_resource type="Texture2D" path="res://assets/generated/switch.png" id="t_switch"]
 [ext_resource type="Texture2D" path="res://assets/generated/barrel_roll.png" id="t_barrel_roll"]
 [ext_resource type="Texture2D" path="res://assets/generated/barrel_drop.png" id="t_barrel_drop"]
+[ext_resource type="Texture2D" path="res://assets/generated/bouncy_roll.png" id="t_bouncy_roll"]
+[ext_resource type="Texture2D" path="res://assets/generated/bouncy_drop.png" id="t_bouncy_drop"]
+[ext_resource type="Texture2D" path="res://assets/generated/burning_roll.png" id="t_burning_roll"]
+[ext_resource type="Texture2D" path="res://assets/generated/burning_drop.png" id="t_burning_drop"]
+[ext_resource type="Texture2D" path="res://assets/generated/steel_roll.png" id="t_steel_roll"]
+[ext_resource type="Texture2D" path="res://assets/generated/steel_drop.png" id="t_steel_drop"]
+[ext_resource type="Texture2D" path="res://assets/generated/dented_roll.png" id="t_dented_roll"]
+[ext_resource type="Texture2D" path="res://assets/generated/dented_drop.png" id="t_dented_drop"]
 [ext_resource type="Texture2D" path="res://assets/generated/fireball.png" id="t_fireball"]
 [ext_resource type="Texture2D" path="res://assets/generated/hammer.png" id="t_hammer"]
 [ext_resource type="Texture2D" path="res://assets/generated/hammer_swing.png" id="t_hammer_swing"]
@@ -50,7 +62,14 @@
 [ext_resource type="AudioStream" path="res://assets/generated/extra_life.wav" id="s_extra_life"]
 [ext_resource type="AudioStream" path="res://assets/generated/menu_move.wav" id="s_menu_move"]
 [ext_resource type="AudioStream" path="res://assets/generated/menu_select.wav" id="s_menu_select"]
+[ext_resource type="AudioStream" path="res://assets/generated/clang.wav" id="s_clang"]
+[ext_resource type="AudioStream" path="res://assets/generated/ignite.wav" id="s_ignite"]
+[ext_resource type="AudioStream" path="res://assets/generated/switch_off.wav" id="s_switch_off"]
 [ext_resource type="AudioStream" path="res://assets/generated/music_level.wav" id="s_music_level"]
+[ext_resource type="AudioStream" path="res://assets/generated/music_level_2.wav" id="s_music_level_2"]
+[ext_resource type="AudioStream" path="res://assets/generated/music_level_3.wav" id="s_music_level_3"]
+[ext_resource type="AudioStream" path="res://assets/generated/music_finale.wav" id="s_music_finale"]
+[ext_resource type="AudioStream" path="res://assets/generated/music_ending.wav" id="s_music_ending"]
 [ext_resource type="AudioStream" path="res://assets/generated/music_hammer.wav" id="s_music_hammer"]
 
 [sub_resource type="Resource" id="a_player_idle"]
@@ -137,6 +156,18 @@ texture = ExtResource("t_heart")
 frame_count = 1
 frames_per_second = 8.0
 
+[sub_resource type="Resource" id="a_star"]
+script = ExtResource("strip")
+texture = ExtResource("t_star")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_star_empty"]
+script = ExtResource("strip")
+texture = ExtResource("t_star_empty")
+frame_count = 1
+frames_per_second = 8.0
+
 [sub_resource type="Resource" id="a_boss_idle"]
 script = ExtResource("strip")
 texture = ExtResource("t_boss_idle")
@@ -155,6 +186,18 @@ texture = ExtResource("t_boss_throw")
 frame_count = 1
 frames_per_second = 8.0
 
+[sub_resource type="Resource" id="a_boss_off"]
+script = ExtResource("strip")
+texture = ExtResource("t_boss_off")
+frame_count = 1
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_switch"]
+script = ExtResource("strip")
+texture = ExtResource("t_switch")
+frame_count = 2
+frames_per_second = 6.0
+
 [sub_resource type="Resource" id="a_barrel_roll"]
 script = ExtResource("strip")
 texture = ExtResource("t_barrel_roll")
@@ -164,6 +207,54 @@ frames_per_second = 16.0
 [sub_resource type="Resource" id="a_barrel_drop"]
 script = ExtResource("strip")
 texture = ExtResource("t_barrel_drop")
+frame_count = 2
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_bouncy_roll"]
+script = ExtResource("strip")
+texture = ExtResource("t_bouncy_roll")
+frame_count = 8
+frames_per_second = 16.0
+
+[sub_resource type="Resource" id="a_bouncy_drop"]
+script = ExtResource("strip")
+texture = ExtResource("t_bouncy_drop")
+frame_count = 2
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_burning_roll"]
+script = ExtResource("strip")
+texture = ExtResource("t_burning_roll")
+frame_count = 8
+frames_per_second = 16.0
+
+[sub_resource type="Resource" id="a_burning_drop"]
+script = ExtResource("strip")
+texture = ExtResource("t_burning_drop")
+frame_count = 2
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_steel_roll"]
+script = ExtResource("strip")
+texture = ExtResource("t_steel_roll")
+frame_count = 8
+frames_per_second = 16.0
+
+[sub_resource type="Resource" id="a_steel_drop"]
+script = ExtResource("strip")
+texture = ExtResource("t_steel_drop")
+frame_count = 2
+frames_per_second = 8.0
+
+[sub_resource type="Resource" id="a_dented_roll"]
+script = ExtResource("strip")
+texture = ExtResource("t_dented_roll")
+frame_count = 8
+frames_per_second = 16.0
+
+[sub_resource type="Resource" id="a_dented_drop"]
+script = ExtResource("strip")
+texture = ExtResource("t_dented_drop")
 frame_count = 2
 frames_per_second = 8.0
 
@@ -286,11 +377,23 @@ strips = Dictionary[StringName, ExtResource("strip")]({
 &"goal": SubResource("a_goal"),
 &"help": SubResource("a_help"),
 &"heart": SubResource("a_heart"),
+&"star": SubResource("a_star"),
+&"star_empty": SubResource("a_star_empty"),
 &"boss_idle": SubResource("a_boss_idle"),
 &"boss_lift": SubResource("a_boss_lift"),
 &"boss_throw": SubResource("a_boss_throw"),
+&"boss_off": SubResource("a_boss_off"),
+&"switch": SubResource("a_switch"),
 &"barrel_roll": SubResource("a_barrel_roll"),
 &"barrel_drop": SubResource("a_barrel_drop"),
+&"bouncy_roll": SubResource("a_bouncy_roll"),
+&"bouncy_drop": SubResource("a_bouncy_drop"),
+&"burning_roll": SubResource("a_burning_roll"),
+&"burning_drop": SubResource("a_burning_drop"),
+&"steel_roll": SubResource("a_steel_roll"),
+&"steel_drop": SubResource("a_steel_drop"),
+&"dented_roll": SubResource("a_dented_roll"),
+&"dented_drop": SubResource("a_dented_drop"),
 &"fireball": SubResource("a_fireball"),
 &"hammer": SubResource("a_hammer"),
 &"hammer_swing": SubResource("a_hammer_swing"),
@@ -322,6 +425,13 @@ sounds = Dictionary[StringName, AudioStream]({
 &"extra_life": ExtResource("s_extra_life"),
 &"menu_move": ExtResource("s_menu_move"),
 &"menu_select": ExtResource("s_menu_select"),
+&"clang": ExtResource("s_clang"),
+&"ignite": ExtResource("s_ignite"),
+&"switch_off": ExtResource("s_switch_off"),
 &"music_level": ExtResource("s_music_level"),
+&"music_level_2": ExtResource("s_music_level_2"),
+&"music_level_3": ExtResource("s_music_level_3"),
+&"music_finale": ExtResource("s_music_finale"),
+&"music_ending": ExtResource("s_music_ending"),
 &"music_hammer": ExtResource("s_music_hammer")
 })

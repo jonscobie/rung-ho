@@ -22,6 +22,17 @@ func test_round_trip_is_exact() -> void:
 	assert_true(result.level.ladders[1].broken)
 
 
+func test_barrel_types_are_kept_and_left_out_when_unused() -> void:
+	var level := TestLevels.two_floors()
+	assert_false(LevelSerializer.to_text(level).contains("steel_chance"))
+	level.tuning.steel_chance = 0.25
+	level.tuning.bouncy_chance = 0.5
+	var copy := LevelSerializer.copy(level).tuning
+	assert_eq(copy.steel_chance, 0.25)
+	assert_eq(copy.bouncy_chance, 0.5)
+	assert_eq(copy.burning_chance, 0.0)
+
+
 func test_copy_is_independent() -> void:
 	var level := TestLevels.two_floors()
 	LevelSerializer.copy(level).girders[0].start.x = 99

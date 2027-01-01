@@ -6,7 +6,9 @@ signal score_changed(score: int)
 signal extra_life_earned
 
 const SMASH_POINTS := 300
+const STEEL_POINTS := 600
 const PICKUP_POINTS := 500
+const SHOWDOWN_POINTS := 5000
 const EXTRA_LIFE_EVERY := 10000
 ## Points for clearing 1, 2 or 3+ hazards in a single jump.
 const JUMP_POINTS: Array[int] = [100, 300, 800]

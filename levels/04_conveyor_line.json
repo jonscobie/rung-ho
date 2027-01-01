@@ -6,7 +6,8 @@
     "barrel_interval": 2.6,
     "barrel_speed": 92,
     "ladder_chance": 0.35,
-    "bonus": 7000
+    "bonus": 7000,
+    "bouncy_chance": 0.25
   },
   "girders": [
     [

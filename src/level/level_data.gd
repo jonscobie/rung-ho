@@ -9,6 +9,8 @@ const GRID := 8
 
 var title := "UNTITLED"
 var author := ""
+## How level groups refer to this level's file. Empty for a level that did not come from one.
+var reference := ""
 var tuning := LevelTuning.new()
 var girders: Array[GirderData] = []
 var ladders: Array[LadderData] = []

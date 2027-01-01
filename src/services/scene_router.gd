@@ -10,16 +10,24 @@ func show_title() -> void:
 	_show(_instantiate(TITLE))
 
 
-## Plays the selected level group. Returns false if none of its levels can be played.
-func play_group() -> bool:
+## Plays the selected level group from a level, counting from 0. Returns false if none of its
+## levels can be played.
+func play_group(start := 0) -> bool:
 	var group := Groups.selected()
 	var levels := Groups.library.playable_levels(group)
 	if levels.is_empty():
 		return false
 	var screen: GameScreen = _instantiate(GAME)
-	screen.configure_group(levels, group.id)
+	screen.configure_group(levels, group.id, start)
 	_show(screen)
 	return true
+
+
+func play_daily() -> void:
+	var screen: GameScreen = _instantiate(GAME)
+	var levels := Groups.library.playable_levels(Groups.library.default_group())
+	screen.configure_daily(levels, DailyChallenge.today())
+	_show(screen)
 
 
 ## Plays a single level without affecting high scores.

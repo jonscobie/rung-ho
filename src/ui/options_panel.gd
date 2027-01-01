@@ -22,6 +22,13 @@ var _waiting_slot := 0
 @onready var _sfx: HSlider = %SfxVolume
 @onready var _zoom: HSlider = %Zoom
 @onready var _zoom_label: Label = %ZoomLabel
+## Each on-off option's button, by the name of the setting it changes.
+@onready var _switches: Dictionary[StringName, CheckButton] = {
+	&"easy_mode": %Easy,
+	&"hints": %Hints,
+	&"shake": %Shake,
+	&"vibration": %Vibration,
+}
 @onready var _keys: GridContainer = %Keys
 @onready var _hint: Label = %Hint
 
@@ -33,6 +40,8 @@ func _ready() -> void:
 	_music.value_changed.connect(func(value: float) -> void: Settings.music_volume = value)
 	_sfx.value_changed.connect(_on_sfx_changed)
 	_zoom.value_changed.connect(_on_zoom_changed)
+	for setting in _switches:
+		_switches[setting].toggled.connect(_on_switch_toggled.bind(setting))
 	Settings.fullscreen_changed.connect(_fullscreen.set_pressed_no_signal)
 	var reset: Button = %Reset
 	reset.pressed.connect(_on_reset_pressed)
@@ -65,6 +74,9 @@ func _opened() -> void:
 	_sfx.set_value_no_signal(Settings.sfx_volume)
 	_zoom.set_value_no_signal(Settings.zoom)
 	_show_zoom()
+	for setting in _switches:
+		var is_on: bool = Settings.get(setting)
+		_switches[setting].set_pressed_no_signal(is_on)
 	_hint.text = HINT
 	_refresh_keys()
 	if Device.is_phone:
@@ -149,6 +161,13 @@ func _clear_focused() -> bool:
 func _on_sfx_changed(value: float) -> void:
 	Settings.sfx_volume = value
 	Sfx.play(&"score")
+
+
+## Shows what turning shaking or vibration on feels like.
+func _on_switch_toggled(is_on: bool, setting: StringName) -> void:
+	Settings.set(setting, is_on)
+	if is_on and setting in [&"shake", &"vibration"]:
+		Feedback.smash()
 
 
 func _on_zoom_changed(value: float) -> void:

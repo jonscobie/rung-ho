@@ -6,7 +6,10 @@ the inventor who built him and the only one who can switch him off.
 
 ![Gameplay](docs/game.png)
 
-- Ten levels that loop with rising difficulty
+- Ten levels that loop with rising difficulty, ending in a showdown with Old Clanker himself
+- Start from any level you have reached, and earn three stars on each
+- A daily challenge, the same for everyone
+- An easy mode with its own top ten
 - A level editor inside the game, with instant playtesting
 - Your own level groups, in any order, each with its own top ten
 - Rebindable keys, gamepad support and full screen
@@ -86,13 +89,32 @@ The same advice is in the game, under **Help** in the main and pause menus.
   smash barrels and fireballs, but cannot jump or climb.
 - Jumping over a barrel scores 100, or more for several at once. Smashing scores 300, and
   lunchboxes 500. The bonus left on the clock is added when you reach Ada.
+- Green barrels bounce, so run under them. Red ones are alight and soon turn into fireballs.
+  Grey ones are steel: they take two hits, and score 600.
+- On the last level, reaching Ada opens the cover on Old Clanker's switch. Get to him and
+  switch him off. If you lose a life there, you start again beside Ada.
 - Falling a whole floor, touching the boss or running out of time costs a life.
 - Lifts carry you between floors. Barrels fall straight past them.
 - Conveyor belts carry you along. Cracked girders fall away soon after you step on them,
   and return a few seconds later.
 - Yellow ladders slide down and back up, and carry you with them.
 - Hold up or down during a jump to catch a ladder.
+- The top ten shows when each score was set.
 - You gain an extra life every 10,000 points.
+
+### Ways to play
+
+- **Play** lets you start from any level you have reached. Each level has three stars: one for
+  finishing, one for losing no lives on it, and one for collecting every lunchbox in one go.
+- **Daily challenge** is one level with three lives. Everyone gets the same level and the same
+  barrels on the same date, so you can compare scores with friends. Your best is kept until
+  the next day.
+- **Easy mode** gives you five lives and slower barrels. It has its own top ten.
+
+### Options
+
+Easy mode, screen shake, vibration (phones and gamepads) and the hints on level 1 can each be
+turned on or off. Hints turn themselves off once you finish level 1.
 
 ## Level editor
 
@@ -111,7 +133,7 @@ starting point. The status line shows the first thing to fix, and problems are c
 | Objects | Click to place the player, Ada, boss, hammers, lunchboxes and fireballs |
 | Cross | Click to delete |
 
-**Info** sets the title and difficulty. **Test**, or F5, plays the level, and leaving the
+**Info** sets the title, the difficulty and how often each special barrel appears. **Test**, or F5, plays the level, and leaving the
 game returns you to the editor. Ctrl+Z, Ctrl+Y, Ctrl+S and Delete work as usual.
 
 Levels are JSON files in `~/.local/share/rung-ho/levels`, or `%APPDATA%\rung-ho\levels`

@@ -63,14 +63,63 @@ def bass(steps: list[int], seconds: float) -> Samples:
     return [sample for step in steps for sample in triangle(note(step), seconds)]
 
 
+def song(beat: float, line: list[int], lead: list[int | None], duty: float = 0.25) -> Samples:
+    """A tune over a bass line that repeats for as long as the tune lasts."""
+    repeats = len(lead) // len(line)
+    return mix(bass(line * repeats, beat), [s * 0.5 for s in melody(lead, beat, duty)])
+
+
 def level_music() -> Samples:
-    beat = 0.16
     line = [-24, -12, -17, -12, -24, -12, -17, -12, -19, -7, -12, -7, -17, -5, -10, -5]
     lead: list[int | None] = [
         0, None, 4, None, 7, None, 4, None, 5, None, 9, None, 7, 5, 2, None,
         0, None, 4, None, 7, None, 12, None, 9, None, 5, None, 7, None, None, None,
     ]  # fmt: skip
-    return mix(bass(line * 2, beat), [s * 0.5 for s in melody(lead, beat)])
+    return song(0.16, line, lead)
+
+
+def second_level_music() -> Samples:
+    """A sneaking tune in A minor."""
+    line = [-27, -15, -20, -15, -27, -15, -20, -15, -22, -10, -15, -10, -20, -8, -13, -8]
+    lead: list[int | None] = [
+        9, None, None, 12, None, 11, 9, None, 4, None, None, None, 8, None, 9, None,
+        5, None, None, 9, None, 7, 5, None, 4, None, 8, None, 11, None, None, None,
+        9, None, None, 12, None, 14, 16, None, 12, None, None, None, 9, None, 12, None,
+        14, None, 12, None, 9, None, 5, None, 8, None, 11, None, 8, None, 4, None,
+    ]  # fmt: skip
+    return song(0.15, line, lead, 0.5)
+
+
+def third_level_music() -> Samples:
+    """A bouncing tune in F."""
+    line = [-19, -7, -19, -7, -14, -2, -14, -2, -17, -5, -17, -5, -12, 0, -12, 0]
+    lead: list[int | None] = [
+        5, 9, 12, None, 17, None, 12, None, 10, 14, 17, None, 14, None, 10, None,
+        7, 10, 14, None, 19, None, 14, None, 12, 16, 12, None, 7, None, None, None,
+        5, None, 5, 9, 12, None, 9, None, 10, None, 10, 14, 17, None, 14, None,
+        16, None, 14, None, 12, None, 10, None, 9, None, 7, None, 5, None, None, None,
+    ]  # fmt: skip
+    return song(0.135, line, lead, 0.125)
+
+
+def finale_music() -> Samples:
+    """An urgent tune in C minor for the showdown."""
+    line = [-24, -24, -12, -24, -24, -12, -24, -12, -28, -28, -16, -28, -26, -14, -25, -13]
+    lead: list[int | None] = [
+        12, None, 12, 15, None, 12, 19, None, 20, None, 19, 15, 17, None, 14, 11,
+        12, None, 12, 15, None, 19, 24, None, 20, None, 24, 20, 23, 19, 17, 14,
+    ]  # fmt: skip
+    return song(0.11, line, lead)
+
+
+def ending_music() -> Samples:
+    """A gentle waltz for Ada's rescue."""
+    line = [-24, -12, -12, -19, -7, -7, -17, -5, -5, -24, -12, -12]
+    lead: list[int | None] = [
+        7, None, 12, 16, None, 14, 12, None, 9, 7, None, None,
+        9, None, 12, 14, None, 11, 12, None, None, 12, None, None,
+    ]  # fmt: skip
+    return song(0.24, line, lead, 0.5)
 
 
 def hammer_music() -> Samples:
@@ -91,7 +140,14 @@ def build() -> dict[str, Samples]:
         "extra_life": melody([12, 16, 19, 24, 19, 24], 0.07),
         "menu_move": tone(520, 520, 0.03),
         "menu_select": melody([7, 14], 0.05),
+        "clang": mix(tone(1250, 1180, 0.25, 0.3), tone(1870, 1800, 0.18, 0.5)),
+        "ignite": mix(noise(0.35, 9, 5), tone(160, 420, 0.35)),
+        "switch_off": tone(520, 40, 1.1, 0.35),
         "music_level": level_music(),
+        "music_level_2": second_level_music(),
+        "music_level_3": third_level_music(),
+        "music_finale": finale_music(),
+        "music_ending": ending_music(),
         "music_hammer": hammer_music(),
     }
 

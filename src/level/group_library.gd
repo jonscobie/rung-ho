@@ -78,6 +78,7 @@ func playable_levels(group: LevelGroup) -> Array[LevelData]:
 	for reference in group.levels:
 		var result := level_library.load_playable(level_library.path_for(reference))
 		if result.is_ok():
+			result.level.reference = reference
 			levels.append(result.level)
 	return levels
 

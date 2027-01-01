@@ -1,8 +1,9 @@
 class_name HighScoresPanel
 extends MenuPanel
-## Shows the top ten of each level group, one group at a time.
+## Shows one top ten at a time: each level group, and its easy mode if that has been played.
 
-var _groups: Array[LevelGroup] = []
+var _boards: Array[String] = []
+var _titles := PackedStringArray()
 var _shown := 0
 
 @onready var _name: Label = %GroupName
@@ -23,26 +24,43 @@ func _ready() -> void:
 
 
 func _opened() -> void:
-	_groups = Groups.library.all()
-	_shown = 0
-	for index in _groups.size():
-		if _groups[index].id == Groups.selected().id:
-			_shown = index
-	_previous.visible = _groups.size() > 1
-	_next.visible = _groups.size() > 1
+	_boards.clear()
+	_titles.clear()
+	for group in Groups.library.all():
+		_boards.append(group.id)
+		_titles.append(group.title)
+		var easy := Scores.board(group.id, true)
+		if Settings.easy_mode or Scores.table_for(easy).top_score() > 0:
+			_boards.append(easy)
+			_titles.append("%s (EASY)" % group.title)
+	_shown = maxi(0, _boards.find(Scores.board(Groups.selected().id, Settings.easy_mode)))
+	_previous.visible = _boards.size() > 1
+	_next.visible = _boards.size() > 1
 	_show_group(0)
 	_back.grab_focus()
 
 
 func _show_group(offset: int) -> void:
-	_shown = posmod(_shown + offset, _groups.size())
-	var group := _groups[_shown]
-	_name.text = group.title
+	_shown = posmod(_shown + offset, _boards.size())
+	_name.text = _titles[_shown]
 	var lines := PackedStringArray()
-	var entries := Scores.table_for(group.id).entries()
+	var minutes_ahead: int = Time.get_time_zone_from_system()["bias"]
+	var entries := Scores.table_for(_boards[_shown]).entries()
 	for rank in entries.size():
 		var entry := entries[rank]
-		lines.append(
-			"%2d.  %-3s  %07d  LEVEL %d" % [rank + 1, entry.initials, entry.score, entry.level]
+		(
+			lines
+			. append(
+				(
+					"%2d.  %-3s  %07d  LEVEL %-3d  %-17s"
+					% [
+						rank + 1,
+						entry.initials,
+						entry.score,
+						entry.level,
+						entry.time_text(minutes_ahead),
+					]
+				)
+			)
 		)
 	_rows.text = "\n".join(lines) if not lines.is_empty() else "NO SCORES YET"

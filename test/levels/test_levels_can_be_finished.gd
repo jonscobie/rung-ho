@@ -3,6 +3,8 @@ extends GutTest
 ## the ladders, girders and jumps connect in practice and not only in the validator.
 
 const MAX_FRAMES := 60 * 60
+const SHOWDOWNS := 8
+const JUMP_DISTANCE := 34.0
 
 ## The next girder on the way to the goal, for each girder visited in this level.
 var _route: Dictionary[int, int] = {}
@@ -21,6 +23,47 @@ func test_every_level_can_be_finished() -> void:
 				return marker.kind in [MarkerData.Kind.PLAYER, MarkerData.Kind.GOAL]
 		)
 		await _finish(path, level)
+
+
+## Plays the finale with real barrels, jumping each one as it comes.
+func test_showdown_can_be_won() -> void:
+	var library := LevelLibrary.new()
+	var wins := 0
+	for random_seed in SHOWDOWNS:
+		var level := library.load_level(library.built_in_paths()[-1]).level
+		Showdown.prepare(level)
+		wins += int(await _play_showdown(level, random_seed))
+	assert_gt(wins, SHOWDOWNS / 2, "Won %d of %d" % [wins, SHOWDOWNS])
+	gut.p("Won %d of %d showdowns" % [wins, SHOWDOWNS])
+
+
+func _play_showdown(level: LevelData, random_seed: int) -> bool:
+	var world := LevelWorld.new()
+	world.configure(level, random_seed, true)
+	world.hide()
+	add_child(world)
+	watch_signals(world)
+	_route.clear()
+	var geometry := LevelGeometry.new(level)
+	var boss := level.first_marker(MarkerData.Kind.BOSS).position
+	var boss_girder := geometry.landing(boss.x, boss.y - 4.0, 360)
+	for _i in 60 * 40:
+		if (
+			get_signal_emit_count(world, "boss_beaten") > 0
+			or get_signal_emit_count(world, "player_died") > 0
+		):
+			break
+		# A press only counts from the next frame, so jump is held until the player takes off.
+		if not (Input.is_action_pressed(&"jump") and world.player.is_standing()):
+			_steer(world.player, geometry, boss_girder, boss.x)
+			if world.player.is_standing() and world.is_barrel_close(JUMP_DISTANCE):
+				Input.action_press(&"jump")
+		await get_tree().physics_frame
+	var is_won: bool = get_signal_emit_count(world, "boss_beaten") > 0
+	_release()
+	remove_child(world)
+	autofree(world)
+	return is_won
 
 
 func _finish(path: String, level: LevelData) -> void:

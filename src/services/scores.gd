@@ -1,10 +1,17 @@
 extends Node
-## Autoload. The persistent high scores: one table for each level group.
+## Autoload. The persistent high scores: two tables for each level group, as easy
+## games have their own.
 
 const DEFAULT_PATH := "user://highscores.json"
 const GROUP_DIRECTORY := "user://scores"
+const EASY_PREFIX := "easy/"
 
 var _tables: Dictionary[String, HighScoreTable] = {}
+
+
+## The name of a group's table. Easy games have a separate one.
+func board(group_id: String, is_easy: bool) -> String:
+	return EASY_PREFIX + group_id if is_easy else group_id
 
 
 func table_for(group_id: String) -> HighScoreTable:
@@ -16,7 +23,8 @@ func table_for(group_id: String) -> HighScoreTable:
 ## Adds a score and saves. Returns its rank from 0, or -1 if it did not qualify.
 func submit(group_id: String, initials: String, score: int, level: int) -> int:
 	var table := table_for(group_id)
-	var rank := table.insert(HighScoreEntry.new(initials, score, level))
+	var now := int(Time.get_unix_time_from_system())
+	var rank := table.insert(HighScoreEntry.new(initials, score, level, now))
 	if rank >= 0:
 		var error := _store(group_id).save_table(table)
 		if error != OK:

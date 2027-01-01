@@ -6,6 +6,8 @@ const BOB_HEIGHT := 2.0
 const BOB_SPEED := 9.0
 
 var motion: FireballMotion
+## True if a burning barrel started it, rather than the level.
+var is_from_barrel := false
 var _time := 0.0
 
 @onready var _sprite: StripSprite = $Sprite
